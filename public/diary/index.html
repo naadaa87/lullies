@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>14일 수면일지 | 룰리즈</title>
+<meta name="description" content="첫 주는 평소대로 기록하고, 둘째 주는 한 가지만 바꿔요. 실제로 잔 시간, 잠든 비율, 사회적 시차를 자동으로 계산해 주는 무료 수면일지.">
+
+<link rel="canonical" href="https://lullies.pages.dev/diary/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="룰리즈">
+<meta property="og:title" content="14일 수면일지 | 룰리즈"><meta property="og:description" content="첫 주는 평소대로 기록하고, 둘째 주는 한 가지만 바꿔요. 실제로 잔 시간, 잠든 비율, 사회적 시차를 자동으로 계산해 주는 무료 수면일지.">
+<meta property="og:url" content="https://lullies.pages.dev/diary/"><meta property="og:image" content="https://lullies.pages.dev/assets/img/og.png"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.TM_VER='20261211L1'</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261211L1"><link rel="stylesheet" href="/assets/css/sleep.css?v=20261211L1">
+</head>
+<body>
+<a class="sr" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="룰리즈 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈</a>
+<nav class="nav" aria-label="주 메뉴"><a href="/tonight/">오늘 밤</a><a href="/stories/">잠 이야기</a><a href="/diary/">수면일지</a><a href="/village/">구름 마을<span class="new">N</span></a><a href="/programs/">프로그램</a><a href="/challenges/">챌린지</a><a href="/community/">커뮤니티</a><a href="/library/">수면 백과</a></nav>
+<div class="hd-right"><div id="hd-user" class="row" style="gap:8px"></div>
+<button class="icon-btn burger" id="burger" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="page-hd"><div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div><div class="wrap"><span class="eyebrow">14일 수면일지</span><h1>아침 1분, 저녁 30초면<br>충분해요</h1><p>수면 백서의 기록지를 그대로 옮겼어요. 첫 주는 평소대로 적고, 둘째 주는 한 가지만 바꿔요. 기기를 찰 필요도, 밤중에 시계를 볼 필요도 없어요. 대략 적으면 돼요. 이 일지는 지금 쓰는 브라우저에만 저장되고 서버로 보내지 않아요.</p></div></section>
+<div class="ts">
+<section>
+  <div class="wrap">
+    <div id="diaryApp"><p class="muted">일지를 불러오는 중입니다…</p></div>
+  </div>
+</section>
+
+<dialog id="entryDlg" aria-labelledby="dlgTitle">
+  <form id="entryForm" class="form" method="dialog" style="gap:0">
+    <div class="dlg-head"><h2 class="h-md" id="dlgTitle">기록</h2><button type="button" class="close-x" id="closeEntry" aria-label="닫기">×</button></div>
+    <div class="dlg-body">
+      <div class="form">
+        <div class="field"><span class="label">이 날은</span>
+          <div class="seg"><div class="opt"><input type="radio" name="work" id="wk1" value="work" checked><label for="wk1">근무·등교일</label></div><div class="opt"><input type="radio" name="work" id="wk2" value="off"><label for="wk2">쉬는 날</label></div></div>
+        </div>
+        <h3 style="font-size:16px;margin-top:6px">일어난 뒤에 씁니다</h3>
+        <div class="row">
+          <div class="field"><label for="f_inBed">침대에 누운 시각</label><input type="time" id="f_inBed" name="inBed"></div>
+          <div class="field"><label for="f_tryAt">잠을 청한 시각</label><input type="time" id="f_tryAt" name="tryAt" required></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="f_lat">잠들기까지(분)</label><input type="number" id="f_lat" name="latency" min="0" max="600" inputmode="numeric" placeholder="예: 30"></div>
+          <div class="field"><label for="f_wakes">중간에 깬 횟수</label><input type="number" id="f_wakes" name="wakes" min="0" max="30" inputmode="numeric" placeholder="예: 1"></div>
+          <div class="field"><label for="f_waso">깬 총시간(분)</label><input type="number" id="f_waso" name="waso" min="0" max="600" inputmode="numeric" placeholder="예: 20"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f_wake">마지막으로 깬 시각</label><input type="time" id="f_wake" name="finalWake" required></div>
+          <div class="field"><label for="f_out">침대에서 나온 시각</label><input type="time" id="f_out" name="outBed"></div>
+        </div>
+        <div class="field"><span class="label">무엇 때문에 깼나요? (여러 개 선택)</span><div class="seg"><div class="opt"><input type="checkbox" name="reasons" id="rs0" value="화장실"><label for="rs0">화장실</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs1" value="통증·불편"><label for="rs1">통증·불편</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs2" value="소리"><label for="rs2">소리</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs3" value="더위·추위"><label for="rs3">더위·추위</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs4" value="걱정·생각"><label for="rs4">걱정·생각</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs5" value="아이·가족"><label for="rs5">아이·가족</label></div><div class="opt"><input type="checkbox" name="reasons" id="rs6" value="잘 모르겠음"><label for="rs6">잘 모르겠음</label></div></div></div>
+        <p class="callout" id="preview" style="padding:14px 16px;margin:0" aria-live="polite"></p>
+        <h3 style="font-size:16px;margin-top:10px">잠들기 전에 낮을 돌아봅니다</h3>
+        <div class="row">
+          <div class="field"><label for="f_napT">낮잠 시각</label><input type="time" id="f_napT" name="napTime"></div>
+          <div class="field"><label for="f_napM">낮잠 길이(분)</label><input type="number" id="f_napM" name="napMin" min="0" max="600" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="f_caf">마지막 카페인과 양</label><input type="text" id="f_caf" name="caffeine" placeholder="예: 16:00 아메리카노 큰 컵, 샷 추가"></div>
+        <div class="field"><label for="f_notes">술·약·운동·특이점</label><input type="text" id="f_notes" name="notes" placeholder="예: 저녁 9시까지 달리기, 맥주 1캔"></div>
+        <div class="field"><span class="label">낮 졸림</span><div class="seg"><div class="opt"><input type="radio" name="sleepy" id="sl0" value="0"><label for="sl0">0 또렷함</label></div><div class="opt"><input type="radio" name="sleepy" id="sl1" value="1"><label for="sl1">1 조금 졸림</label></div><div class="opt"><input type="radio" name="sleepy" id="sl2" value="2"><label for="sl2">2 깨어 있으려 애씀</label></div><div class="opt"><input type="radio" name="sleepy" id="sl3" value="3"><label for="sl3">3 뜻하지 않게 졸았음</label></div></div><p class="hint">나만의 비교용 표시입니다. 진단 점수로 해석하지 않습니다.</p></div>
+        <div class="field"><span class="label">확인할 신호</span>
+          <label class="consent"><input type="checkbox" name="flagApnea">자는 동안 숨이 멎었다가 몰아쉰다는 말을 들었다</label>
+          <label class="consent mt-8"><input type="checkbox" name="flagDrive">운전 중이나 대화 중에 나도 모르게 졸았다</label>
+        </div>
+        <div class="field"><label for="f_memo">한 줄 메모</label><input type="text" id="f_memo" name="memo" placeholder="언제 깼고, 무엇이 불편했고, 낮에는 어땠다"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-ghost btn-sm hide" id="delEntry" style="color:var(--warn);margin-right:auto">이 날 기록 지우기</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="cancelEntry">취소</button>
+      <button type="submit" class="btn btn-sm">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<section class="alt section-tight no-print">
+  <div class="wrap">
+    <div class="grid g3">
+      <div class="card"><span class="num">계산 예시</span><h3>실제로 잔 시간</h3><p class="muted mb-0">23시에 잠을 청해 30분 뒤 잠들고, 3시에 20분쯤 깨어 있다가, 6시 40분에 마지막으로 깼다면 실제로 잔 시간은 약 6시간 50분입니다.</p></div>
+      <div class="card"><span class="num">둘째 주 규칙</span><h3>하나만 바꿉니다</h3><p class="muted mb-0">둘 다 해보고 싶어도 이번 주에는 하나만 고릅니다. 비슷한 요일이나 근무 형태끼리 비교하고, 차이가 작으면 판단을 미뤄도 됩니다.</p></div>
+      <div class="card"><span class="num">기다리지 않을 때</span><h3>기록보다 진료가 먼저</h3><p class="muted mb-0">운전 중 졸음이 오거나 자는 동안 숨이 멎는 모습이 반복되면, 기록을 다 채울 때까지 기다리지 말고 진료를 받으세요.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<div class="help-strip"><div class="wrap"><b>잠 못 드는 밤과 힘든 마음이 오래 이어진다면 혼자 견디지 마세요.</b><span>자살예방상담전화 <a href="tel:109">109</a> · 정신건강위기상담 <a href="tel:15770199">1577-0199</a> (24시간)</span><a href="/help/">도움받을 수 있는 곳</a></div></div>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="/" style="margin-bottom:10px"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈 <small style="font-weight:700;color:var(--muted);font-size:13px">Lullies</small></a><p>오늘 밤은 포근하게 잠들어요.<br>룰리즈는 수면 습관과 휴식을 돕는 서비스예요. 불면증, 수면무호흡 같은 질환의 진단과 치료가 필요하면 전문 진료를 안내해 드려요.</p></div>
+<div><h4>잠 돌보기</h4><a href="/tonight/">오늘 밤 · 잠 준비</a><a href="/stories/">잠 이야기</a><a href="/diary/">14일 수면일지</a><a href="/tools/">수면 계산기</a><a href="/test/">잠 유형 테스트</a><a href="/library/">수면 백과</a></div>
+<div><h4>함께하기</h4><a href="/community/">커뮤니티</a><a href="/challenges/">수면 챌린지</a><a href="/village/">구름 마을</a><a href="/programs/">프로그램·모임</a><a href="/guide/">구름 등급·뱃지</a><a href="/ranking/">랭킹</a><a href="/shop/">꿀잠 키트</a></div>
+<div><h4>룰리즈</h4><a href="/about/">룰리즈 소개</a><a href="/business/">기업·기관 프로그램</a><a href="/host/">진행자·공간 지원</a><a href="/contact/">문의하기</a><a href="/help/">도움이 필요할 때</a><a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a></div>
+</div>
+<div class="biz">운영 주식회사 블랭크 · 문의 spaceblank0100@gmail.com<br>© 룰리즈 Lullies. 룰리즈의 프로그램과 콘텐츠는 의료 행위가 아니며 질병의 진단·치료를 대신하지 않습니다.</div>
+</div></footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="/"><span>🏠</span>홈</a><a href="/tonight/"><span>🌙</span>오늘 밤</a><a href="/stories/"><span>🎧</span>잠 이야기</a><a href="/community/"><span>💬</span>커뮤니티</a><a href="/my/"><span>☁️</span>마이</a></nav>
+<script src="/assets/js/core.js?v=20261211L1"></script>
+<script src="/assets/js/diary.js?v=20261211L1"></script>
+</body>
+</html>

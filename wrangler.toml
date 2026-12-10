@@ -1,0 +1,8 @@
+name = "lullies"
+compatibility_date = "2025-09-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lullies-db"
+database_id = "ab923b7a-706c-4213-975a-629515ae50f2"

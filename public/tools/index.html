@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>수면 계산기 | 룰리즈</title>
+<meta name="description" content="카페인 잔량, 사회적 시차, 기상 시각에서 거꾸로 계산한 취침 시각, 야간 근무 수면표, 해외여행 시차 준비표까지 다섯 가지 무료 수면 계산기.">
+
+<link rel="canonical" href="https://lullies.pages.dev/tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="룰리즈">
+<meta property="og:title" content="수면 계산기 | 룰리즈"><meta property="og:description" content="카페인 잔량, 사회적 시차, 기상 시각에서 거꾸로 계산한 취침 시각, 야간 근무 수면표, 해외여행 시차 준비표까지 다섯 가지 무료 수면 계산기.">
+<meta property="og:url" content="https://lullies.pages.dev/tools/"><meta property="og:image" content="https://lullies.pages.dev/assets/img/og.png"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.TM_VER='20261211L1'</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261211L1"><link rel="stylesheet" href="/assets/css/sleep.css?v=20261211L1">
+</head>
+<body>
+<a class="sr" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="룰리즈 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈</a>
+<nav class="nav" aria-label="주 메뉴"><a href="/tonight/">오늘 밤</a><a href="/stories/">잠 이야기</a><a href="/diary/">수면일지</a><a href="/village/">구름 마을<span class="new">N</span></a><a href="/programs/">프로그램</a><a href="/challenges/">챌린지</a><a href="/community/">커뮤니티</a><a href="/library/">수면 백과</a></nav>
+<div class="hd-right"><div id="hd-user" class="row" style="gap:8px"></div>
+<button class="icon-btn burger" id="burger" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="page-hd"><div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div><div class="wrap"><span class="eyebrow">무료 수면 계산기</span><h1>잠을 흔드는 숫자,<br>바로 계산해 봐요</h1><p>카페인 잔량, 평일과 주말의 사회적 시차, 기상 시각에서 거꾸로 계산한 취침 시각, 야간 근무 수면표, 해외여행 시차 준비표. 수면 백서에 나온 계산 다섯 가지예요. 결과는 생활을 바꿔 볼 출발점이고, 실제로 맞는지는 14일 기록으로 확인해요.</p></div></section>
+<div class="ts">
+<section>
+  <div class="wrap" style="max-width:900px">
+    <div class="tabs" role="tablist" aria-label="계산기 고르기">
+      <button type="button" role="tab" data-t="caffeine">카페인 잔량</button>
+      <button type="button" role="tab" data-t="jetlag">사회적 시차</button>
+      <button type="button" role="tab" data-t="bedtime">취침 시각 역산</button>
+      <button type="button" role="tab" data-t="shift">야간 근무 수면표</button>
+      <button type="button" role="tab" data-t="travel">시차 준비표</button>
+    </div>
+
+    <div class="panel" id="p-caffeine" role="tabpanel">
+      <h2 class="h-md">오후 커피, 잠자리에는 얼마나 남아 있을까요?</h2>
+      <p class="muted mt-8">카페인의 반감기는 보통 5~6시간입니다. 반감기가 6시간인 사람이 오후 4시에 200mg을 마시면 밤 10시에도 약 100mg이 남습니다. 실제 분해 속도와 민감도는 사람마다 다르고 복용 중인 약에도 영향을 받습니다.</p>
+      <div class="form mt-24">
+        <div class="row3">
+          <div class="field"><label for="cfMg">마신 양(mg)</label><input type="number" id="cfMg" value="200" min="0" max="1000" inputmode="numeric">
+            <div class="flex mt-8"><button type="button" class="chip" data-mg="100">100mg</button><button type="button" class="chip" data-mg="200">200mg</button><button type="button" class="chip" data-mg="300">300mg</button></div>
+            <p class="hint">제품마다 함량이 다르니 포장의 표시를 확인하세요.</p></div>
+          <div class="field"><label for="cfAt">마신 시각</label><input type="time" id="cfAt" value="16:00"></div>
+          <div class="field"><label for="cfBed">잠자리에 드는 시각</label><input type="time" id="cfBed" value="22:00"></div>
+        </div>
+        <div class="field"><span class="label">반감기</span><div class="seg">
+          <div class="opt"><input type="radio" name="cfHl" id="hl5" value="5"><label for="hl5">5시간</label></div>
+          <div class="opt"><input type="radio" name="cfHl" id="hl6" value="6" checked><label for="hl6">6시간</label></div>
+        </div></div>
+      </div>
+      <div class="result" id="cfOut" aria-live="polite"></div>
+      <div class="card mt-16" id="cfChart"></div>
+      <p class="mt-16 muted">첫 실험으로는 다른 생활은 그대로 두고 오후의 마지막 잔만 오전이나 점심 무렵으로 옮겨 보세요. 며칠간 잠들기까지 걸린 시간과 새벽에 깬 뒤의 상태를 비교하면 내게 맞는 마감 시각을 찾기 쉽습니다.</p>
+    </div>
+
+    <div class="panel" id="p-jetlag" role="tabpanel" hidden>
+      <h2 class="h-md">평일과 쉬는 날, 몇 시간짜리 시차일까요?</h2>
+      <p class="muted mt-8">잠든 시각과 깬 시각의 한가운데를 '수면 중간 시각'이라고 합니다. 평일 0~6시, 쉬는 날 2~10시에 잔다면 중간 시각은 새벽 3시와 6시이고, 그 차이인 '사회적 시차'는 3시간입니다.</p>
+      <div class="form mt-24">
+        <div class="row"><div class="field"><label for="jwS">근무일에 잠든 시각</label><input type="time" id="jwS" value="00:00"></div><div class="field"><label for="jwE">근무일에 깬 시각</label><input type="time" id="jwE" value="06:00"></div></div>
+        <div class="row"><div class="field"><label for="jfS">쉬는 날 잠든 시각</label><input type="time" id="jfS" value="02:00"></div><div class="field"><label for="jfE">쉬는 날 깬 시각</label><input type="time" id="jfE" value="10:00"></div></div>
+      </div>
+      <div class="result" id="jOut" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="p-bedtime" role="tabpanel" hidden>
+      <h2 class="h-md">이 시각에 일어나려면, 언제 잠들어 있어야 할까요?</h2>
+      <p class="muted mt-8">연령별 권장 수면시간은 미국 질병통제예방센터(CDC)가 전문학회 권고를 종합한 표를 따릅니다. 18~60세의 '7시간 이상'에서 7시간은 하한이며, 회복 중이거나 아픈 사람에게는 더 긴 잠이 필요할 수 있습니다.</p>
+      <div class="form mt-24">
+        <div class="row">
+          <div class="field"><label for="btAge">연령</label><select id="btAge"><option value="6-12">6~12세</option><option value="13-17" selected>13~17세</option><option value="18-60">18~60세</option><option value="61-64">61~64세</option><option value="65+">65세 이상</option></select></div>
+          <div class="field"><label for="btWake">일어나야 하는 시각</label><input type="time" id="btWake" value="06:40"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="btNeed">목표 수면시간(시간)</label><input type="number" id="btNeed" value="8" min="4" max="13" step="0.5"></div>
+          <div class="field"><label for="btLat">평소 잠들기까지(분)</label><input type="number" id="btLat" value="20" min="0" max="180"></div>
+        </div>
+      </div>
+      <div class="result" id="btOut" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="p-shift" role="tabpanel" hidden>
+      <h2 class="h-md">연속 야간 근무일의 수면 시간표</h2>
+      <p class="muted mt-8">먼저 확보할 칸은 퇴근 뒤에 잘 시간입니다. 근무 전반부를 밝게 하고, 퇴근 뒤 주된 수면 시각을 일정하게 잡으면 몸이 일부 적응하는 데 도움이 될 수 있습니다.</p>
+      <div class="form mt-24">
+        <div class="row"><div class="field"><label for="shS">근무 시작</label><input type="time" id="shS" value="22:00"></div><div class="field"><label for="shE">근무 끝</label><input type="time" id="shE" value="07:00"></div></div>
+        <div class="row"><div class="field"><label for="shC">통근 시간(분)</label><input type="number" id="shC" value="60" min="0" max="240"></div><div class="field"><label for="shN">확보할 수면 기회(시간)</label><input type="number" id="shN" value="8" min="4" max="10" step="0.5"></div></div>
+      </div>
+      <div class="mt-16" id="shOut" aria-live="polite"></div>
+      <p class="mt-16 muted">주야간이 자주 바뀌는 근무라면 충분한 휴식 간격과 졸릴 때 업무를 교대할 방법이 더 중요합니다. 졸음으로 실수가 반복되면 근무표와 일지를 가지고 상담하세요.</p>
+    </div>
+
+    <div class="panel" id="p-travel" role="tabpanel" hidden>
+      <h2 class="h-md">다른 시간대로 떠나기 전, 며칠 동안 무엇을 옮길까요?</h2>
+      <p class="muted mt-8">서울에서 동쪽으로 가는 여행은 취침과 기상을 조금 앞당기고, 서쪽으로 가는 여행은 늦추는 쪽으로 준비합니다. 일정이 허락하면 출발 이삼 일 전부터 하루에 약 한 시간 이내로 옮깁니다. 전날 밤을 일부러 새우지는 마세요.</p>
+      <div class="form mt-24">
+        <div class="row">
+          <div class="field"><label for="trDiff">현지 시각과 서울의 차이(시간)</label><input type="number" id="trDiff" value="-8" min="-16" max="16" step="1"><p class="hint">현지가 서울보다 빠르면 +, 느리면 −. 예: 파리 −8(서머타임 −7), 뉴욕 −14(서머타임 −13)</p></div>
+          <div class="field"><label for="trDays">준비할 날수</label><input type="number" id="trDays" value="3" min="1" max="5"></div>
+        </div>
+        <div class="row"><div class="field"><label for="trBed">평소 잠자리 시각</label><input type="time" id="trBed" value="23:30"></div><div class="field"><label for="trWake">평소 기상 시각</label><input type="time" id="trWake" value="07:00"></div></div>
+      </div>
+      <div class="mt-16" id="trOut" aria-live="polite"></div>
+      <p class="mt-16 muted">도착 직후 장거리 운전이나 중요한 발표가 있다면 회복할 시간을 일정에 먼저 넣으세요. 장거리 노선을 반복해서 다니거나 시차 때문에 업무 차질이 크다면 이동 일정과 평소 수면표를 모아 진료 때 보여 주세요.</p>
+    </div>
+  </div>
+</section>
+<section class="section-tight"><div class="wrap"><div class="banner" style="background:var(--point-soft)"><div><h2 style="font-size:22px">계산한 숫자, 내 하루에도 맞을까요?</h2><p>14일 수면일지에 적어 보면 계산이 내 생활에서도 맞는지 확인할 수 있습니다.</p></div><a class="btn" href="/diary/">14일 일지 시작</a></div></div></section></div>
+</main>
+<div class="help-strip"><div class="wrap"><b>잠 못 드는 밤과 힘든 마음이 오래 이어진다면 혼자 견디지 마세요.</b><span>자살예방상담전화 <a href="tel:109">109</a> · 정신건강위기상담 <a href="tel:15770199">1577-0199</a> (24시간)</span><a href="/help/">도움받을 수 있는 곳</a></div></div>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="/" style="margin-bottom:10px"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈 <small style="font-weight:700;color:var(--muted);font-size:13px">Lullies</small></a><p>오늘 밤은 포근하게 잠들어요.<br>룰리즈는 수면 습관과 휴식을 돕는 서비스예요. 불면증, 수면무호흡 같은 질환의 진단과 치료가 필요하면 전문 진료를 안내해 드려요.</p></div>
+<div><h4>잠 돌보기</h4><a href="/tonight/">오늘 밤 · 잠 준비</a><a href="/stories/">잠 이야기</a><a href="/diary/">14일 수면일지</a><a href="/tools/">수면 계산기</a><a href="/test/">잠 유형 테스트</a><a href="/library/">수면 백과</a></div>
+<div><h4>함께하기</h4><a href="/community/">커뮤니티</a><a href="/challenges/">수면 챌린지</a><a href="/village/">구름 마을</a><a href="/programs/">프로그램·모임</a><a href="/guide/">구름 등급·뱃지</a><a href="/ranking/">랭킹</a><a href="/shop/">꿀잠 키트</a></div>
+<div><h4>룰리즈</h4><a href="/about/">룰리즈 소개</a><a href="/business/">기업·기관 프로그램</a><a href="/host/">진행자·공간 지원</a><a href="/contact/">문의하기</a><a href="/help/">도움이 필요할 때</a><a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a></div>
+</div>
+<div class="biz">운영 주식회사 블랭크 · 문의 spaceblank0100@gmail.com<br>© 룰리즈 Lullies. 룰리즈의 프로그램과 콘텐츠는 의료 행위가 아니며 질병의 진단·치료를 대신하지 않습니다.</div>
+</div></footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="/"><span>🏠</span>홈</a><a href="/tonight/"><span>🌙</span>오늘 밤</a><a href="/stories/"><span>🎧</span>잠 이야기</a><a href="/community/"><span>💬</span>커뮤니티</a><a href="/my/"><span>☁️</span>마이</a></nav>
+<script src="/assets/js/core.js?v=20261211L1"></script>
+<script src="/assets/js/tools.js?v=20261211L1"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "룰리즈 Lullies",
+  "short_name": "룰리즈",
+  "description": "오늘 밤은 포근하게 잠들어요. 수면 기록, 잠 이야기, 수면 계산기, 함께하는 꿀잠 습관.",
+  "start_url": "/?utm_source=pwa",
+  "display": "standalone",
+  "background_color": "#F7FAFF",
+  "theme_color": "#FFFFFF",
+  "lang": "ko",
+  "icons": [
+    { "src": "/assets/img/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

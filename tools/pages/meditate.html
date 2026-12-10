@@ -1,0 +1,75 @@
+<section class="page-hd night-hd">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">🌙 잠 이야기</span>
+    <h1>불을 끄고, 이야기에 기대어요</h1>
+    <p>눈 내리는 밤기차, 새벽 빵집, 등대지기의 순찰처럼 천천히 흘러가는 이야기와 몸의 힘을 빼는 안내를 모았어요. 자막을 따라 읽어도 되고, 음성 안내를 켜고 눈을 감아도 돼요.</p>
+    <div class="deco" data-mong="night" data-mood="sleep"></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <a class="sos-card" href="/stories/play/?id=sos" data-track="stories:sos">
+      <span class="sos-ic">🆘</span>
+      <span><b>새벽에 깼나요? 시계는 보지 말고 이것부터</b><small>휴대폰 밝기를 가장 낮추고 들어요. 7분짜리 한밤중 SOS예요.</small></span>
+      <span class="btn sm accent">바로 듣기</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>오늘의 잠 이야기</h2><p id="med-date">아침, 낮, 밤에 하나씩. 매일 새로 골라 드려요.</p></div></div>
+    <div class="med3" id="med3"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>주제별로 찾기</h2><p>잠들기, 한밤중에 깼을 때, 낮잠, 아이와 함께. 모두 무료예요.</p></div></div>
+    <div class="chips" id="themes" style="margin-bottom:16px"></div>
+    <div class="medlist" id="medlist"></div>
+  </div>
+</section>
+
+<section class="sec tight" id="timer">
+  <div class="wrap">
+    <div class="tool">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h2 style="font-size:24px;font-weight:800">조용히 눕기 타이머</h2><p class="muted" style="margin-top:4px">안내 없이 소리만 틀고 누워 있고 싶을 때. 시간과 배경 소리만 정해요.</p></div>
+        <span class="tag accent">2분 넘게 하면 +10 솜</span>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="field" style="margin:0"><label>시간</label><div class="seg" id="t-min"><button data-v="5">5분</button><button data-v="10" class="on">10분</button><button data-v="20">20분</button><button data-v="30">30분</button></div></div>
+        <div class="field" style="margin:0"><label for="t-bell">중간 종소리</label><select class="inp" id="t-bell"><option value="0">울리지 않기</option><option value="300">5분마다</option><option value="600">10분마다</option></select></div>
+        <div class="field" style="margin:0"><label for="t-sound">배경 소리</label><select class="inp" id="t-sound"></select></div>
+      </div>
+      <div class="center" style="margin-top:20px">
+        <div style="width:150px;margin:0 auto" data-mong="sky" data-mood="sleep" data-anim="breathe"></div>
+        <div id="t-left" style="font-size:44px;font-weight:850;font-variant-numeric:tabular-nums;margin-top:6px">10:00</div>
+        <p class="muted" id="t-msg" style="font-size:14px;margin-bottom:16px">편하게 누워서, 숨이 오가는 걸 지켜봐요.</p>
+        <button class="btn lg" id="t-start" data-track="med:timer">시작하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>굿나잇 한 줄</h2><p>잠 이야기를 마친 사람들이 오늘을 닫으며 남긴 한 줄이에요.</p></div><a class="more" href="/community/?board=line">더 보기 →</a></div>
+    <div class="lines" id="diary"></div>
+  </div>
+</section>
+
+<section class="sec tight" style="padding-bottom:64px">
+  <div class="wrap grid g2">
+    <a class="banner" href="/challenges/" style="background:linear-gradient(120deg,#EBF2FF,#EEE9FF)" data-track="med:challenge">
+      <div><span class="eyebrow">챌린지</span><h2 style="font-size:22px">잠 이야기 7일</h2><p>매일 밤 하나씩 끝까지 들으면 자동으로 인증돼요. 듣다 잠들어도 괜찮아요. 완주하면 +150 솜.</p></div><span class="btn sm">참여하기</span>
+    </a>
+    <a class="banner" href="/programs/?category=sound" style="background:linear-gradient(120deg,#FFF3E8,#FFEAF3)" data-track="med:class">
+      <div><span class="eyebrow">오프라인</span><h2 style="font-size:22px">진짜 싱잉볼 소리에 누워 보고 싶다면</h2><p>매트에 누워 듣는 90분, 눕는 모임 사운드 배스.</p></div><span class="btn sm accent">프로그램 보기</span>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:16px"><div class="notice-box" style="font-size:13.5px">룰리즈의 잠 이야기는 휴식과 잠자리 습관을 돕는 안내예요. 의료적 치료를 대신하지 않아요. 잠 못 드는 밤이 석 달 넘게 이어지거나 낮 생활이 힘들다면 <a href="/library/#where" style="text-decoration:underline">상담할 수 있는 곳</a>을 확인해 주세요.</div></div>
+</section>

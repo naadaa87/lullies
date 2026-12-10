@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>룰리즈 Lullies · 오늘 밤은 포근하게 잠들어요</title>
+<meta name="description" content="아침엔 지난밤을 기록하고, 밤엔 잠 이야기로 하루를 내려놓아요. 14일 수면일지, 수면 계산기, 잠 유형 테스트, 눕는 모임과 낮잠 라운지까지. 잘 자고 싶은 사람들의 구름 마을, 룰리즈.">
+
+<link rel="canonical" href="https://lullies.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="룰리즈">
+<meta property="og:title" content="룰리즈 Lullies · 오늘 밤은 포근하게 잠들어요"><meta property="og:description" content="아침엔 지난밤을 기록하고, 밤엔 잠 이야기로 하루를 내려놓아요. 14일 수면일지, 수면 계산기, 잠 유형 테스트, 눕는 모임과 낮잠 라운지까지. 잘 자고 싶은 사람들의 구름 마을, 룰리즈.">
+<meta property="og:url" content="https://lullies.pages.dev/"><meta property="og:image" content="https://lullies.pages.dev/assets/img/og.png"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.TM_VER='20261211L1'</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261211L1">
+</head>
+<body>
+<a class="sr" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="룰리즈 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈</a>
+<nav class="nav" aria-label="주 메뉴"><a href="/tonight/">오늘 밤</a><a href="/stories/">잠 이야기</a><a href="/diary/">수면일지</a><a href="/village/">구름 마을<span class="new">N</span></a><a href="/programs/">프로그램</a><a href="/challenges/">챌린지</a><a href="/community/">커뮤니티</a><a href="/library/">수면 백과</a></nav>
+<div class="hd-right"><div id="hd-user" class="row" style="gap:8px"></div>
+<button class="icon-btn burger" id="burger" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero">
+  <div class="blobs"><i></i><i></i><i></i></div>
+  <div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">잘 자고 싶은 사람들의 구름 마을</span>
+      <h1>오늘 밤은<br><em>포근하게 잠들어요</em></h1>
+      <p class="lead">아침엔 지난밤을 기록하고, 밤엔 잠 이야기로 하루를 내려놓아요. 같은 고민을 가진 사람들과 함께하면 꿀잠 습관이 조금 더 쉬워져요.</p>
+      <div class="cta">
+        <a class="btn lg" id="hero-med" href="/stories/" data-track="home:hero-meditate">▶ 오늘 밤 잠 이야기 듣기</a>
+        <a class="btn lg ghost" href="/test/" data-track="home:hero-test">3분 잠 유형 테스트</a>
+      </div>
+      <div class="mood-pick">
+        <b>오늘 아침, 일어났을 때 어땠나요?</b> <span class="muted" style="font-size:13px">고르면 오늘 어울리는 잠 습관을 알려 드려요</span>
+        <div class="moods" id="moods"></div>
+      </div>
+      <div class="hero-stats">
+        <div><b id="hs-med">–</b>오늘 함께 들은 잠 이야기</div>
+        <div><b id="hs-checkins">–</b>오늘 남긴 아침 하늘</div>
+        <div><b id="hs-letters">–</b>지금까지 보낸 잘 자 편지</div>
+      </div>
+    </div>
+    <div class="stage">
+      <a class="ring" href="/tonight/#breath" aria-label="숨 고르기 하러 가기" data-track="home:stage"></a>
+      <div class="hero-mong" data-mong="lilac" data-mood="sleep" data-anim="breathe"></div>
+      <div class="hint">룰리가 부풀면 들이쉬고, 줄어들면 내쉬어요</div>
+      <a class="float-chip" href="/stories/" style="left:0;top:12%">🌙 잠 이야기</a>
+      <a class="float-chip" href="/diary/" style="right:0;top:20%">📓 14일 수면일지</a>
+      <a class="float-chip" href="/tools/" style="left:2%;bottom:24%">🧮 수면 계산기</a>
+      <a class="float-chip" href="/village/capsule/" style="right:4%;bottom:30%">🐑 잠꾸러기 도감</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="quick">
+      <a class="q-item" href="/tonight/" data-track="home:q-tonight"><span class="q-ic">🌙</span><b>오늘 밤 준비</b><small>잠 준비 게이지를 채우며 10분 루틴</small></a>
+      <a class="q-item" href="/tonight/#checkin" data-track="home:q-checkin"><span class="q-ic">🌤️</span><b>아침 하늘 기록</b><small>잠든 시각, 일어난 시각, 기분 한 번에</small></a>
+      <a class="q-item" href="/diary/" data-track="home:q-diary"><span class="q-ic">📓</span><b>14일 수면일지</b><small>첫 주는 그대로, 둘째 주는 하나만 바꾸기</small></a>
+      <a class="q-item" href="/tools/" data-track="home:q-tools"><span class="q-ic">🧮</span><b>수면 계산기</b><small>카페인 잔량, 기상 역산, 시차, 교대근무</small></a>
+      <a class="q-item" href="/library/" data-track="home:q-library"><span class="q-ic">📚</span><b>수면 백과</b><small>수면 백서를 열두 장으로 쉽게</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>오늘의 잠 이야기</h2><p>아침엔 리듬을 맞추고, 낮엔 짧게 쉬고, 밤엔 잠으로 내려가요. 매일 새로 골라 드려요.</p></div><a class="more" href="/stories/">잠 이야기 전체 →</a></div>
+    <div class="med3" id="med3"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><span class="eyebrow">이런 밤을 보내고 있다면</span><h2>나에게 맞는 곳부터 시작해요</h2><p>잠이 안 오는 이유는 사람마다 달라요. 지금 가장 가까운 밤을 골라 보세요.</p></div></div>
+    <div class="persona">
+      <a href="/stories/play/?id=worry" data-track="home:p-worry"><span>💭</span><b>누우면 생각이 많아져요</b><small>걱정 상자에 넣고 눕는 6분 안내</small></a>
+      <a href="/stories/play/?id=sos" data-track="home:p-sos"><span>🆘</span><b>새벽에 깨면 다시 못 자요</b><small>시계 보지 않고 듣는 한밤중 SOS</small></a>
+      <a href="/tools/#bedtime" data-track="home:p-time"><span>⏰</span><b>잘 시간이 늘 모자라요</b><small>기상 시각에서 거꾸로 계산하기</small></a>
+      <a href="/tools/#shift" data-track="home:p-shift"><span>🌃</span><b>밤에 일하고 낮에 자요</b><small>연속 야간 근무 수면표 만들기</small></a>
+      <a href="/programs/?category=family" data-track="home:p-family"><span>🧸</span><b>아이를 재우는 밤이에요</b><small>아이 잠 루틴과 보호자 교대표</small></a>
+      <a href="/tools/#jetlag" data-track="home:p-jetlag"><span>✈️</span><b>곧 해외로 떠나요</b><small>도착지 시각에 맞춘 시차 적응표</small></a>
+      <a href="/tools/#caffeine" data-track="home:p-coffee"><span>☕</span><b>커피를 끊기 어려워요</b><small>잘 시각에 남는 카페인 계산하기</small></a>
+      <a href="/programs/?category=nap" data-track="home:p-nap"><span>😴</span><b>오후마다 머리가 멍해요</b><small>점심 20분 낮잠 라운지</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="today">
+      <div class="card" id="mission-card">
+        <div class="row" style="justify-content:space-between"><h3>오늘의 미션</h3><span class="tag accent">모두 하면 +20 솜</span></div>
+        <div id="missions"><div class="mission"><span class="ck"></span><span>아침 하늘 남기기</span></div><div class="mission"><span class="ck"></span><span>잠 이야기나 숨 고르기 한 번</span></div><div class="mission"><span class="ck"></span><span>누군가에게 토닥 건네기</span></div></div>
+        <p class="muted" id="mission-hint" style="font-size:13px;margin-top:12px">로그인하면 미션을 할 때마다 솜이 쌓이고 구름 등급이 자라요.</p>
+      </div>
+      <div class="card">
+        <h3>오늘 아침, 우리의 하늘</h3>
+        <p class="muted" style="font-size:14px;margin-top:4px" id="sky-text">오늘 남긴 아침 하늘을 모아서 보여 드려요.</p>
+        <div id="sky"></div>
+        <a class="btn soft sm" href="/tonight/#checkin" style="margin-top:10px" data-track="home:sky-checkin">내 아침 하늘 남기기</a>
+      </div>
+      <div class="card" id="card-draw">
+        <h3>오늘 밤의 잠 카드</h3>
+        <p class="muted" style="font-size:14px;margin-top:4px">한 장 뽑아서 잠들기 전에 해 보세요.</p>
+        <div id="mini-card" class="minicard" data-track="home:card">🃏 카드를 눌러 뽑기</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="season">
+      <span class="eyebrow">❄️ 겨울밤 시즌 · 구름 마을</span>
+      <h2>긴 겨울밤, 고마운 사람에게<br>잘 자 편지 한 통</h2>
+      <p>그 사람의 좋은 점을 밤하늘 선물 세 개로 골라 링크로 보내요. 별빛 메모를 띄우고, 구름 알을 열어 잠꾸러기 친구도 만나 보세요.</p>
+      <div class="row" style="margin-top:18px"><a class="btn" href="/village/letter/" data-track="home:season-letter">편지 쓰러 가기</a><a class="btn ghost" href="/village/" data-track="home:season-lounge">구름 마을 둘러보기</a></div>
+      <div class="deco" data-mong="rose" data-mood="smile"></div>
+    </div>
+    <div class="lounge" id="rooms" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap grid g2">
+    <a class="banner" href="/village/pair/" style="background:linear-gradient(120deg,#E8F1FF,#FFE9F2)" data-track="home:pair-banner">
+      <div><span class="eyebrow">둘이 하는 테스트</span><h2>우리의 밤,<br>얼마나 잘 맞을까?</h2><p>잠버릇과 꿀잠 조건 10문항. 링크를 보내면 둘의 잠 궁합이 나와요.</p></div>
+      <span class="btn accent">테스트 만들기</span>
+    </a>
+    <a class="banner" href="/test/" style="background:linear-gradient(120deg,#EEF4FF,#E6F7F0)" data-track="home:test-banner">
+      <div><span class="eyebrow">혼자 하는 테스트</span><h2>나는 어떤<br>구름일까?</h2><p>14개 질문으로 알아보는 여섯 가지 잠 유형. 이번 주 첫 실험과 어울리는 프로그램을 알려 드려요.</p></div>
+      <span class="btn">테스트 시작하기</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>곧 열리는 프로그램</h2><p>눕는 모임, 점심 낮잠 라운지, 14일 잠 리셋까지. 처음이어도 괜찮아요.</p></div><a class="more" href="/programs/">전체 보기 →</a></div>
+    <div class="scroller" id="sessions"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>함께하는 수면 챌린지</h2><p>같은 시각에 일어나기, 커피는 점심까지. 혼자서는 어렵던 습관도 같이 하면 쉬워져요.</p></div><a class="more" href="/challenges/">챌린지 전체 →</a></div>
+    <div class="grid g3" id="challenges"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2>굿나잇 한 줄 · 꿈 일기</h2><p>이름 없이도 괜찮아요. 공감되는 밤에는 토닥을 건네 주세요.</p></div><a class="more" href="/community/?board=line">더 보기 →</a></div>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap grid g2 split" style="align-items:start">
+    <div>
+      <div class="sec-hd"><div><h2>커뮤니티 새 글</h2></div><a class="more" href="/community/">커뮤니티 →</a></div>
+      <div class="plist" id="posts"></div>
+    </div>
+    <div>
+      <div class="sec-hd"><div><h2>이번 주 솜 랭킹</h2></div><a class="more" href="/ranking/">랭킹 전체 →</a></div>
+      <div class="plist" id="ranking"></div>
+      <a class="card" href="/guide/" style="display:flex;gap:14px;align-items:center;margin-top:14px" data-track="home:guide">
+        <span style="font-size:28px;white-space:nowrap">💧→🌌</span><span><b>이슬에서 은하수까지, 일곱 구름 등급</b><br><small class="muted">기록하고 듣고 나눌 때마다 솜이 쌓이고, 뱃지 42종을 모을 수 있어요.</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="library-teaser">
+      <div>
+        <span class="eyebrow">수면 백과</span>
+        <h2>궁금한 곳부터 읽는<br>잠 이야기 열다섯 장</h2>
+        <p class="muted">수면 백서를 바탕으로, 잠이 시작되는 원리부터 아이와 노년의 잠, 교대근무와 시차, 수면제와 스마트워치 읽는 법까지 정리했어요.</p>
+        <a class="btn" href="/library/" style="margin-top:16px" data-track="home:library">백과 펼치기</a>
+      </div>
+      <div class="chips">
+        <a class="chip" href="/library/#ch01">잠은 어떻게 깊어질까</a><a class="chip" href="/library/#ch02">나에게 맞는 수면시간</a><a class="chip" href="/library/#ch03">아침부터 시작하는 숙면</a><a class="chip" href="/library/#ch04">침실 바꾸는 순서</a><a class="chip" href="/library/#ch06">아이의 잠</a><a class="chip" href="/library/#ch08">교대근무와 시차</a><a class="chip" href="/library/#ch10">불면이 오래갈 때</a><a class="chip" href="/library/#ch11">코골이와 숨 멎음</a><a class="chip" href="/library/#ch12">수면제·스마트워치</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-hd"><div><span class="eyebrow">룰리즈 사용법</span><h2>하루를 이렇게 감싸 줘요</h2></div></div>
+    <div class="steps">
+      <div class="step"><h3>아침, 지난밤 기록</h3><p>일어나면 아침 하늘을 골라요. 잠든 시각과 일어난 시각을 적으면 수면 시간과 리듬이 쌓여요.</p></div>
+      <div class="step"><h3>낮, 리듬 지키기</h3><p>아침 빛 받기, 커피는 점심까지, 졸리면 20분 낮잠. 챌린지가 매일 챙겨 줘요.</p></div>
+      <div class="step"><h3>밤, 잠 준비 10분</h3><p>잠 준비 게이지를 채우며 걱정 적기, 숨 고르기, 소리 켜기. 그리고 잠 이야기와 함께 불을 꺼요.</p></div>
+      <div class="step"><h3>함께, 꿀잠 습관</h3><p>커뮤니티와 프로그램에서 같은 고민을 가진 사람들과 2주씩 습관을 바꿔 가요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" style="padding-bottom:72px">
+  <div class="wrap grid g3">
+    <a class="banner" href="/business/" style="background:var(--brand-t)" data-track="home:biz">
+      <div><h2 style="font-size:20px">임직원의 밤도 챙겨요</h2><p>교대근무 조직, 야근 많은 팀을 위한 수면 워크숍과 낮잠 라운지.</p></div><span class="btn sm">기업·단체 문의</span>
+    </a>
+    <a class="banner" href="/shop/" style="background:var(--accent-t)" data-track="home:shop">
+      <div><h2 style="font-size:20px">근거 라벨 붙은 꿀잠 키트</h2><p>암막, 소리, 빛, 일지. 무엇에 도움이 되는지 정직하게 적었어요.</p></div><span class="btn sm accent">키트 보기</span>
+    </a>
+    <a class="banner" href="/host/" style="background:#EAF6F0" data-track="home:host">
+      <div><h2 style="font-size:20px">함께 밤을 여는 사람을 찾아요</h2><p>사운드 배스·요가 니드라 진행자, 수면 코치, 공간 운영자.</p></div><span class="btn sm">지원하기</span>
+    </a>
+  </div>
+</section>
+</main>
+<div class="help-strip"><div class="wrap"><b>잠 못 드는 밤과 힘든 마음이 오래 이어진다면 혼자 견디지 마세요.</b><span>자살예방상담전화 <a href="tel:109">109</a> · 정신건강위기상담 <a href="tel:15770199">1577-0199</a> (24시간)</span><a href="/help/">도움받을 수 있는 곳</a></div></div>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="/" style="margin-bottom:10px"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈 <small style="font-weight:700;color:var(--muted);font-size:13px">Lullies</small></a><p>오늘 밤은 포근하게 잠들어요.<br>룰리즈는 수면 습관과 휴식을 돕는 서비스예요. 불면증, 수면무호흡 같은 질환의 진단과 치료가 필요하면 전문 진료를 안내해 드려요.</p></div>
+<div><h4>잠 돌보기</h4><a href="/tonight/">오늘 밤 · 잠 준비</a><a href="/stories/">잠 이야기</a><a href="/diary/">14일 수면일지</a><a href="/tools/">수면 계산기</a><a href="/test/">잠 유형 테스트</a><a href="/library/">수면 백과</a></div>
+<div><h4>함께하기</h4><a href="/community/">커뮤니티</a><a href="/challenges/">수면 챌린지</a><a href="/village/">구름 마을</a><a href="/programs/">프로그램·모임</a><a href="/guide/">구름 등급·뱃지</a><a href="/ranking/">랭킹</a><a href="/shop/">꿀잠 키트</a></div>
+<div><h4>룰리즈</h4><a href="/about/">룰리즈 소개</a><a href="/business/">기업·기관 프로그램</a><a href="/host/">진행자·공간 지원</a><a href="/contact/">문의하기</a><a href="/help/">도움이 필요할 때</a><a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a></div>
+</div>
+<div class="biz">운영 주식회사 블랭크 · 문의 spaceblank0100@gmail.com<br>© 룰리즈 Lullies. 룰리즈의 프로그램과 콘텐츠는 의료 행위가 아니며 질병의 진단·치료를 대신하지 않습니다.</div>
+</div></footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="/"><span>🏠</span>홈</a><a href="/tonight/"><span>🌙</span>오늘 밤</a><a href="/stories/"><span>🎧</span>잠 이야기</a><a href="/community/"><span>💬</span>커뮤니티</a><a href="/my/"><span>☁️</span>마이</a></nav>
+<script src="/assets/js/core.js?v=20261211L1"></script>
+<script src="/assets/js/cards.js?v=20261211L1"></script>
+<script src="/assets/js/art.js?v=20261211L1"></script>
+<script src="/assets/js/home.js?v=20261211L1"></script>
+</body>
+</html>

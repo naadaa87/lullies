@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘 밤 · 잠 준비 | 룰리즈</title>
+<meta name="description" content="잠 준비 게이지, 아침 하늘 수면 기록, 숨 고르기, 소리 믹서, 잠 카드로 잠들기 전 10분을 함께 준비해요.">
+
+<link rel="canonical" href="https://lullies.pages.dev/tonight/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="룰리즈">
+<meta property="og:title" content="오늘 밤 · 잠 준비 | 룰리즈"><meta property="og:description" content="잠 준비 게이지, 아침 하늘 수면 기록, 숨 고르기, 소리 믹서, 잠 카드로 잠들기 전 10분을 함께 준비해요.">
+<meta property="og:url" content="https://lullies.pages.dev/tonight/"><meta property="og:image" content="https://lullies.pages.dev/assets/img/og.png"><meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.TM_VER='20261211L1'</script>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261211L1">
+</head>
+<body>
+<a class="sr" href="#main">본문 바로가기</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="룰리즈 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈</a>
+<nav class="nav" aria-label="주 메뉴"><a href="/tonight/">오늘 밤</a><a href="/stories/">잠 이야기</a><a href="/diary/">수면일지</a><a href="/village/">구름 마을<span class="new">N</span></a><a href="/programs/">프로그램</a><a href="/challenges/">챌린지</a><a href="/community/">커뮤니티</a><a href="/library/">수면 백과</a></nav>
+<div class="hd-right"><div id="hd-user" class="row" style="gap:8px"></div>
+<button class="icon-btn burger" id="burger" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="page-hd">
+  <div class="clouds" aria-hidden="true"><i class="c1"></i><i class="c2"></i></div>
+  <div class="wrap">
+    <span class="eyebrow">오늘 밤</span>
+    <h1>잠들기 전 10분, 같이 준비해요</h1>
+    <p>잠은 불을 끄기 전부터 시작돼요. 잠 준비 게이지를 채우고, 숨을 고르고, 소리를 켜 두세요. 아침에는 지난밤을 아침 하늘로 남겨요.</p>
+    <div class="chips" style="margin-top:20px">
+      <a class="chip" href="#ready">🌙 잠 준비 게이지</a><a class="chip" href="#checkin">🌤️ 아침 하늘 기록</a><a class="chip" href="#breath">🫧 숨 고르기</a><a class="chip" href="#sound">🌧️ 소리 믹서</a><a class="chip" href="#card">🃏 잠 카드</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="ready">
+  <div class="wrap">
+    <div class="tool ready-tool">
+      <div class="ready-top">
+        <div class="ready-mong" id="ready-mong"></div>
+        <div style="flex:1;min-width:220px">
+          <div class="row" style="justify-content:space-between;align-items:flex-start">
+            <div><h2 style="font-size:24px;font-weight:800">오늘 밤 잠 준비 게이지</h2><p class="muted" style="margin-top:4px">저녁에 한 일을 하나씩 눌러 보세요. 게이지가 차오를수록 룰리도 졸려져요.</p></div>
+            <span class="tag accent" id="ready-tag">0%</span>
+          </div>
+          <div class="ready-bar"><i id="ready-bar"></i></div>
+          <p style="font-weight:750;margin-top:10px" id="ready-msg">하나씩 시작해 볼까요?</p>
+        </div>
+      </div>
+      <div class="ready-list" id="ready-list"></div>
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <span class="muted" style="font-size:13px">체크는 오늘 밤에만 이 브라우저에 남고, 내일이면 새로 시작돼요.</span>
+        <a class="btn sm" id="ready-go" href="/stories/" data-track="tonight:ready-go">잠 이야기 틀고 불 끄기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="checkin">
+  <div class="wrap">
+    <div class="tool">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h2 style="font-size:24px;font-weight:800">오늘 아침 하늘은 어땠나요?</h2><p class="muted" style="margin-top:4px">일어났을 때의 기분을 하늘로 골라 주세요. 지난밤 기록은 나만 볼 수 있어요.</p></div>
+        <span class="tag accent" id="streak-tag">하루 한 번 +10 솜</span>
+      </div>
+      <div class="weathers" id="weathers" style="margin-top:20px">
+        <button class="wbtn" data-w="sunny"><span>☀️</span>개운해요</button>
+        <button class="wbtn" data-w="partly"><span>🌤️</span>괜찮아요</button>
+        <button class="wbtn" data-w="fog"><span>🌫️</span>멍해요</button>
+        <button class="wbtn" data-w="cloudy"><span>☁️</span>무거워요</button>
+        <button class="wbtn" data-w="rain"><span>🌧️</span>피곤해요</button>
+        <button class="wbtn" data-w="storm"><span>⛈️</span>거의 못 잤어요</button>
+      </div>
+      <div id="ck-more" class="hide" style="margin-top:22px">
+        <div class="sleep-grid">
+          <div class="field"><label for="s-bed">잠자리에 든 시각</label><input class="inp" type="time" id="s-bed"></div>
+          <div class="field"><label for="s-wake">최종적으로 일어난 시각</label><input class="inp" type="time" id="s-wake"></div>
+          <div class="field"><label for="s-lat">잠들기까지</label><select class="inp" id="s-lat"><option value="">잘 모르겠어요</option><option value="10">15분 이내</option><option value="25">15~30분</option><option value="45">30분~1시간</option><option value="80">1시간 넘게</option></select></div>
+          <div class="field"><label for="s-wakes">밤중에 깬 횟수</label><select class="inp" id="s-wakes"><option value="">잘 모르겠어요</option><option value="0">안 깼어요</option><option value="1">1번</option><option value="2">2번</option><option value="3">3번 넘게</option></select></div>
+          <div class="field"><label for="s-waso">깨어 있던 시간(대략)</label><select class="inp" id="s-waso"><option value="0">거의 없어요</option><option value="10">10분쯤</option><option value="30">30분쯤</option><option value="60">1시간쯤</option><option value="90">1시간 넘게</option></select></div>
+          <div class="field"><label for="s-caf">어제 마지막 카페인</label><input class="inp" type="time" id="s-caf"></div>
+        </div>
+        <div class="sleep-sum" id="sleep-sum">잠자리에 든 시각과 일어난 시각을 적으면 실제로 잔 시간을 계산해 드려요.</div>
+        <div class="field"><label>아침 컨디션 <span id="en-val" class="muted">반쯤</span></label><input type="range" class="range" id="energy" min="1" max="5" value="3"></div>
+        <div class="field"><label>지난밤을 설명하는 말 <small class="muted">(최대 5개)</small></label><div class="chips" id="tags"></div></div>
+        <div class="field"><label for="memo">한 줄 메모 <small class="muted">(나만 볼 수 있어요)</small></label><input class="inp" id="memo" maxlength="140" placeholder="예) 새벽 4시쯤 화장실 때문에 깸, 꿈에서 바다를 봤다"></div>
+        <button class="btn" id="ck-save">지난밤 기록하기</button>
+        <p class="muted" style="font-size:13px;margin-top:10px">로그인 없이 쓰고 싶다면 <a href="/diary/" style="text-decoration:underline">14일 수면일지</a>를 이용하세요. 이 브라우저에만 저장돼요.</p>
+      </div>
+      <div id="ck-done" class="hide notice-box ok" style="margin-top:18px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap grid g2" style="align-items:stretch">
+    <div class="tool" id="breath">
+      <div class="row" style="justify-content:space-between"><h2 style="font-size:22px;font-weight:800">숨 고르기</h2><span class="tag accent">끝까지 하면 +5</span></div>
+      <div class="seg" id="br-mode" style="margin-top:14px"><button class="on" data-m="calm">길게 내쉬기</button><button data-m="box">박스 호흡</button><button data-m="478">4-7-8</button></div>
+      <div class="seg" id="br-len" style="margin-top:8px"><button class="on" data-s="60">1분</button><button data-s="180">3분</button><button data-s="300">5분</button></div>
+      <div class="breath-stage"><div class="breath-ring"></div><div class="breath-ball" id="ball"></div><div class="breath-label" id="br-label">준비되면<small>시작</small></div></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="br-start" data-track="rest:breath-start">시작하기</button><label class="check" style="padding:0"><input type="checkbox" id="br-sound" checked> 종소리</label></div>
+      <p class="muted center" style="font-size:13px;margin-top:10px" id="br-desc">들이쉬기 4초, 내쉬기 6초. 내쉬는 숨을 길게 하면 몸이 쉬는 쪽으로 기울어요.</p>
+    </div>
+    <div class="tool" id="card">
+      <div class="row" style="justify-content:space-between"><h2 style="font-size:22px;font-weight:800">잠 카드</h2><span class="tag accent">하루 한 번 +2</span></div>
+      <p class="muted" style="margin-top:4px">잠들기 전 질문, 작은 행동, 다정한 한 문장 중 한 장이 나와요.</p>
+      <div class="cardflip" id="flip"><div class="inner"><div class="face front" data-track="rest:card"><div class="pat">🌙</div><b style="font-size:20px">카드를 눌러 뒤집기</b><small style="opacity:.8;margin-top:6px">오늘 밤 나에게 필요한 한 장</small></div><div class="face back"><div class="kind" id="c-kind"></div><p id="c-text"></p></div></div></div>
+      <div class="row" style="justify-content:center"><button class="btn ghost sm" id="c-again">다시 뽑기</button><button class="btn soft sm" id="c-share">굿나잇 한 줄로 남기기</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="sound">
+  <div class="wrap">
+    <div class="tool">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h2 style="font-size:24px;font-weight:800">소리 믹서</h2><p class="muted" style="margin-top:4px">소리 이름을 눌러 켜고, 막대로 크기를 맞춰 나만의 잠 소리를 만들어요. 타이머가 끝나면 8초 동안 천천히 작아져요.</p></div>
+        <span class="tag accent">10분 들으면 +5</span>
+      </div>
+      <div class="mixer" id="mixer" style="margin-top:20px"></div>
+      <div class="row" style="justify-content:space-between;margin-top:18px">
+        <div class="row" style="gap:8px"><button class="btn" id="snd-play" data-track="rest:sound">▶ 재생</button><select class="inp" id="snd-timer" style="height:44px;width:auto"><option value="600">10분</option><option value="1200" selected>20분</option><option value="1800">30분</option><option value="3600">60분</option><option value="0">계속</option></select></div>
+        <span class="muted" id="snd-time" style="font-weight:700">00:00</span>
+      </div>
+      <div class="mix-presets" id="mix-presets" style="margin-top:14px"></div>
+      <p class="muted" style="font-size:13px;margin-top:10px">이어폰으로 들을 땐 소리를 작게, 잠들 땐 타이머를 꼭 걸어 두세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" style="padding-bottom:72px">
+  <div class="wrap grid g2">
+    <div class="card"><h3>오늘, 함께 잠을 준비한 기록</h3><div id="pulse" style="margin-top:10px"><div class="skel" style="min-height:80px"></div></div></div>
+    <a class="card" href="/test/" style="background:linear-gradient(120deg,#EAF2FF,#FFEAF3);border:0" data-track="rest:test"><span class="eyebrow">3분 테스트</span><h3>나는 어떤 구름일까?</h3><p class="muted" style="margin-top:6px">조각구름형, 노을구름형, 뭉게구름형, 새털구름형, 안개구름형, 솜사탕구름형. 내 잠 유형과 이번 주 첫 실험을 알려 드려요.</p><span class="btn sm" style="margin-top:14px">테스트 하기</span></a>
+  </div>
+</section>
+</main>
+<div class="help-strip"><div class="wrap"><b>잠 못 드는 밤과 힘든 마음이 오래 이어진다면 혼자 견디지 마세요.</b><span>자살예방상담전화 <a href="tel:109">109</a> · 정신건강위기상담 <a href="tel:15770199">1577-0199</a> (24시간)</span><a href="/help/">도움받을 수 있는 곳</a></div></div>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="/" style="margin-bottom:10px"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="tmlg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9DC0FA"/><stop offset="1" stop-color="#5B8DEF"/></linearGradient></defs><circle cx="10.5" cy="18.5" r="6.5" fill="url(#tmlg)"/><circle cx="16.5" cy="13.5" r="8" fill="url(#tmlg)"/><circle cx="23" cy="17.5" r="6.5" fill="url(#tmlg)"/><rect x="4" y="17" width="25.5" height="10.5" rx="5.25" fill="url(#tmlg)"/><path d="M11.4 20.4q1.6 1.4 3.2 0M18 20.4q1.6 1.4 3.2 0" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="10.4" cy="23" r="1.3" fill="#FFC6DC"/><circle cx="22.4" cy="23" r="1.3" fill="#FFC6DC"/><path d="M27.6 3.2a3.4 3.4 0 1 0 2.9 5 2.7 2.7 0 1 1-2.9-5z" fill="#FFD36E"/></svg>룰리즈 <small style="font-weight:700;color:var(--muted);font-size:13px">Lullies</small></a><p>오늘 밤은 포근하게 잠들어요.<br>룰리즈는 수면 습관과 휴식을 돕는 서비스예요. 불면증, 수면무호흡 같은 질환의 진단과 치료가 필요하면 전문 진료를 안내해 드려요.</p></div>
+<div><h4>잠 돌보기</h4><a href="/tonight/">오늘 밤 · 잠 준비</a><a href="/stories/">잠 이야기</a><a href="/diary/">14일 수면일지</a><a href="/tools/">수면 계산기</a><a href="/test/">잠 유형 테스트</a><a href="/library/">수면 백과</a></div>
+<div><h4>함께하기</h4><a href="/community/">커뮤니티</a><a href="/challenges/">수면 챌린지</a><a href="/village/">구름 마을</a><a href="/programs/">프로그램·모임</a><a href="/guide/">구름 등급·뱃지</a><a href="/ranking/">랭킹</a><a href="/shop/">꿀잠 키트</a></div>
+<div><h4>룰리즈</h4><a href="/about/">룰리즈 소개</a><a href="/business/">기업·기관 프로그램</a><a href="/host/">진행자·공간 지원</a><a href="/contact/">문의하기</a><a href="/help/">도움이 필요할 때</a><a href="/terms/">이용약관</a><a href="/privacy/"><b>개인정보처리방침</b></a></div>
+</div>
+<div class="biz">운영 주식회사 블랭크 · 문의 spaceblank0100@gmail.com<br>© 룰리즈 Lullies. 룰리즈의 프로그램과 콘텐츠는 의료 행위가 아니며 질병의 진단·치료를 대신하지 않습니다.</div>
+</div></footer>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="/"><span>🏠</span>홈</a><a href="/tonight/"><span>🌙</span>오늘 밤</a><a href="/stories/"><span>🎧</span>잠 이야기</a><a href="/community/"><span>💬</span>커뮤니티</a><a href="/my/"><span>☁️</span>마이</a></nav>
+<script src="/assets/js/core.js?v=20261211L1"></script>
+<script src="/assets/js/sound.js?v=20261211L1"></script>
+<script src="/assets/js/cards.js?v=20261211L1"></script>
+<script src="/assets/js/rest.js?v=20261211L1"></script>
+</body>
+</html>

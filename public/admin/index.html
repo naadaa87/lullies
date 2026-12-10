@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>룰리즈 관리자</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261211L1">
+<link rel="stylesheet" href="/assets/admin/admin.css?v=20261211L1">
+</head>
+<body class="adm">
+<div id="login" class="adm-login hide"></div>
+<div id="app" class="adm-app hide">
+  <aside class="adm-side" id="side">
+    <a class="logo" href="/admin/#dashboard"><img src="/assets/img/favicon.svg" alt="" width="30" height="30">룰리즈 <small>관리자</small></a>
+    <nav id="menu"></nav>
+    <div class="adm-side-foot"><a href="/" target="_blank">사이트 보기 ↗</a><button id="logout">로그아웃</button></div>
+  </aside>
+  <div class="adm-main">
+    <header class="adm-top">
+      <button class="icon-btn adm-burger" id="burger" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1 id="page-title">대시보드</h1>
+      <div class="adm-range" id="range">
+        <div class="seg" id="presets"><button data-p="7">7일</button><button data-p="28" class="on">28일</button><button data-p="90">90일</button><button data-p="month">이번 달</button><button data-p="lastmonth">지난 달</button></div>
+        <input type="date" class="inp" id="from"><span class="muted">~</span><input type="date" class="inp" id="to">
+      </div>
+    </header>
+    <div class="adm-body" id="view"></div>
+  </div>
+</div>
+<script src="/assets/js/core.js?v=20261211L1"></script>
+<script src="/assets/admin/admin.js?v=20261211L1"></script>
+</body>
+</html>
