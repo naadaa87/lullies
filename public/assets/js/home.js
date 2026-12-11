@@ -11,13 +11,56 @@
     storm: '거의 못 잤군요. 오늘은 무리하지 말고, 운전은 꼭 조심하세요.',
   };
 
+
+  /* 시간에 맞춘 인사와 룰리 표정 */
+  var hr = new Date().getHours(), slot = hr >= 5 && hr < 11 ? 'morning' : hr >= 11 && hr < 18 ? 'day' : 'night';
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'][new Date().getDay()];
+  $('#h-when').textContent = ({ morning: DOW + '요일 아침, 잘 잤어요?', day: DOW + '요일 오후, 리듬 지키는 중', night: DOW + '요일 밤, 오늘도 수고했어요' })[slot];
+  var art = $('.h-lully');
+  if (art && window.LULLY) art.removeAttribute('data-lully'), art.innerHTML = LULLY.lully({ mood: slot === 'night' ? 'sleep' : slot === 'morning' ? 'wow' : 'happy', prop: slot === 'morning' ? 'star' : null, cls: slot === 'night' ? 'breathe' : 'bob' });
+
+  /* 기상 시각으로 거꾸로 계산하는 잠자리 시각 */
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var sel = $('#h-wake'), saved = '07:00';
+  try { saved = localStorage.getItem('lly_wake') || saved; } catch (e) {}
+  var opts = '';
+  for (var m = 300; m <= 660; m += 30) { var v = pad(Math.floor(m / 60)) + ':' + pad(m % 60); opts += '<option value="' + v + '"' + (v === saved ? ' selected' : '') + '>' + v + '</option>'; }
+  sel.innerHTML = opts;
+  function calc() {
+    var p = sel.value.split(':'), wake = +p[0] * 60 + +p[1];
+    var out = [6, 5, 4].map(function (c) { var t = (wake - c * 90 - 15 + 1440) % 1440; return { c: c, t: pad(Math.floor(t / 60)) + ':' + pad(t % 60), h: c * 1.5 }; });
+    $('#h-times').innerHTML = out.map(function (o) { return '<span class="' + (o.c === 5 ? 'best' : '') + '"><b>' + o.t + '</b>' + o.h + '시간 잠' + '</span>'; }).join('');
+    if (slot !== 'morning') $('#h-bubble').textContent = '오늘 밤 ' + out[1].t + '에 같이 불 꺼요';
+    try { localStorage.setItem('lly_wake', sel.value); } catch (e) {}
+  }
+  sel.onchange = function () { calc(); TM.track('home_calc', sel.value); };
+  calc();
+  if (slot === 'morning') $('#h-bubble').textContent = '좋은 아침! 지난밤은 어땠어요?';
+
+  /* 야간 모드 안내 */
+  function nightCopy() {
+    var night = document.documentElement.getAttribute('data-theme') === 'night';
+    $('#h-night-title').textContent = night ? '야간 모드로 보고 있어요' : '침대에서 보고 있나요? 야간 모드로 바꿔요';
+    $('#h-night-sub').textContent = night ? '밝은 화면이 필요하면 눌러서 기본 모드로 돌아가요' : '자동으로 두면 밤 9시부터 아침 6시까지 알아서 어두워져요';
+    var t = $('#h-tip-night em'); if (t) t.textContent = night ? '기본 모드로 돌아가기' : '야간 모드 켜기';
+  }
+  function toggleNight() { var night = document.documentElement.getAttribute('data-theme') === 'night'; TM.setTheme(night ? 'day' : 'night'); }
+  $('#h-night-tip').onclick = toggleNight; $('#h-tip-night').onclick = toggleNight;
+  document.addEventListener('lly:theme', nightCopy); nightCopy();
+
+  /* 프로그램 후기 */
+  TM.api('/api/community/posts?board=review&size=3').then(function (d) {
+    var items = (d.items || []).slice(0, 3);
+    $('#reviews').innerHTML = items.length ? items.map(function (p) {
+      return '<a class="h-review" href="/community/post/?id=' + p.id + '">' + (p.classTitle ? '<span class="tag brand" style="align-self:flex-start">' + esc(p.classTitle) + '</span>' : '') + '<h3>' + esc(p.title || '참여 후기') + '</h3><p>' + esc(p.snippet || '') + '</p><span class="who">' + esc(p.author ? p.author.nickname : '') + ' · ' + TM.ago(p.createdAt) + ' · 토닥 ' + (p.todak || 0) + '</span></a>';
+    }).join('') : '<div class="h-review-empty"><div data-lully="happy"></div><div><b style="font-size:17px">첫 후기를 기다리고 있어요</b><p class="muted" style="margin-top:4px">체험·모임에 참여했다면 커뮤니티 \'프로그램 후기\'에 이야기를 남겨 주세요. 다음 사람에게 큰 도움이 돼요.</p><a class="btn sm" href="/community/write/?board=review" style="margin-top:12px">후기 쓰기</a></div></div>';
+    TM.$$('#reviews [data-lully]').forEach(function (el) { el.removeAttribute('data-lully'); el.innerHTML = LULLY.lully({ mood: 'happy', prop: 'star' }); });
+  }).catch(function () { $('#reviews').innerHTML = ''; });
   // 히어로: 아침 하늘 고르기 → 어울리는 잠 이야기 추천
   $('#moods').innerHTML = Object.keys(W).map(function (k) { return '<button data-w="' + k + '" data-track="home:mood-' + k + '"><span>' + W[k][0] + '</span>' + W[k][1] + '</button>'; }).join('');
   TM.data('meditations').then(function (md) {
     var by = {}; md.items.forEach(function (m) { by[m.id] = m; });
     var picks = TM.medPicks(md.items), now = TM.slotNow();
-    $('#hero-med').href = '/stories/play/?id=' + picks[now].id;
-    $('#hero-med').innerHTML = '▶ ' + ({ morning: '아침 루틴', day: '오후 쉼 안내', night: '오늘 밤 잠 이야기' })[now] + ' · ' + picks[now].min + '분';
     $('#med3').innerHTML = ['morning', 'day', 'night'].map(function (s) { return TM.slotCard(s, picks[s], s === now); }).join('');
     TM.$$('#moods button').forEach(function (b) {
       b.onclick = function () {
@@ -66,7 +109,7 @@
     if (drawn) { location.href = '/tonight/#card'; return; }
     drawn = true;
     var c = (window.TM_CARDS || [['질문', '오늘 나를 웃게 한 작은 일은 무엇이었나요?']])[Math.floor(Math.random() * (window.TM_CARDS ? window.TM_CARDS.length : 1))];
-    this.style.background = '#fff'; this.style.color = 'var(--ink)'; this.style.border = '1px solid var(--line)'; this.style.boxShadow = 'none';
+    this.style.background = 'var(--surface)'; this.style.color = 'var(--ink)'; this.style.border = '1px solid var(--line)'; this.style.boxShadow = 'none';
     this.innerHTML = '<span><small style="color:var(--brand);font-weight:800">' + esc(c[0]) + '</small><br>' + esc(c[1]) + '<br><small class="muted" style="font-weight:600">더 뽑으려면 오늘 밤으로 →</small></span>';
     TM.track('card_draw', 'home');
   });

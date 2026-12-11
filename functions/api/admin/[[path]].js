@@ -620,7 +620,7 @@ async function reportUpdate(ctx, { id }) {
 }
 
 // ───────── 운영: 문의·신청 ─────────
-const FORM_LABEL = { business: '기업·단체', host: '진행자·공간', contact: '일반 문의', waitlist: '오픈 알림' };
+const FORM_LABEL = { business: '기업·단체', host: '진행자·공간', contact: '일반 문의', waitlist: '오픈 알림', goods: '굿즈 알림' };
 async function formList(ctx, csv = false) {
   const db = DB(ctx);
   const p = new URL(ctx.request.url).searchParams;

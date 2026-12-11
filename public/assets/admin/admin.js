@@ -10,7 +10,7 @@
   var PROV = { email: '이메일', google: '구글', kakao: '카카오' };
   var BK = { requested: '신청', confirmed: '확정', attended: '참석', noshow: '불참', cancelled: '취소' };
   var FS = { new: '신규', contacted: '연락함', progress: '진행 중', done: '완료', hold: '보류', spam: '스팸' };
-  var FK = { business: '기업·단체', host: '진행자·공간', contact: '일반 문의', waitlist: '오픈 알림' };
+  var FK = { business: '기업·단체', host: '진행자·공간', contact: '일반 문의', waitlist: '오픈 알림', goods: '굿즈 알림' };
   var KIND = { duo: '둘이 함께', oneday: '원데이', program: '기수 프로그램', open: '파자마 나이트', meetup: '모임', online: '온라인', retreat: '리트릿' };
   var CAT = { reset: '수면 습관', sound: '눕는 모임', nap: '낮잠 라운지', body: '몸 풀기·아침빛', family: '가족·아이', talk: '대화·소모임' };
   var BOARD = TM.BOARDS;

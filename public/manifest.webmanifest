@@ -1,10 +1,10 @@
 {
   "name": "룰리즈 Lullies",
   "short_name": "룰리즈",
-  "description": "오늘 밤은 포근하게 잠들어요. 수면 기록, 잠 이야기, 수면 계산기, 함께하는 꿀잠 습관.",
+  "description": "잠도 가볍게, 룰리랑 같이 챙겨요. 잠 이야기, 수면 기록, 꿀팁, 체험, 커뮤니티.",
   "start_url": "/?utm_source=pwa",
   "display": "standalone",
-  "background_color": "#F7FAFF",
+  "background_color": "#F2F4F6",
   "theme_color": "#FFFFFF",
   "lang": "ko",
   "icons": [

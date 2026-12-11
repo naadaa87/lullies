@@ -1,5 +1,5 @@
 /* 룰리즈 — 수면일지·계산기·백과·키트 화면 (.ts 안에서만 적용) */
-.ts{--bg:#F7FAFF;--surface:#FFFFFF;--ink:#1F2A44;--ink-2:#4A5670;--ink-3:#8592A8;--line:#E6ECF5;--line-2:#D5DFEE;--point:#5B8DEF;--point-ink:#3F6FD6;--point-soft:#EEF4FF;--point-soft-2:#DCE8FF;--dawn:#E0912F;--dawn-soft:#FFF4E5;--ok:#2C8467;--ok-soft:#E7F4EE;--warn:#C2465A;--warn-soft:#FFEEF1;--radius:20px;--radius-sm:12px;--shadow:0 2px 6px rgba(56,96,170,.04),0 12px 32px rgba(56,96,170,.07);line-height:1.7}
+.ts{--ink-2:var(--ink2);--ink-3:var(--muted);--line-2:var(--line);--point:var(--brand);--point-ink:var(--brand-d);--point-soft:var(--brand-tt);--point-soft-2:var(--brand-t);--dawn:#D9822B;--dawn-soft:var(--sun);--ok-soft:var(--mint);--warn:var(--danger);--warn-soft:var(--rose);--radius:var(--r);--radius-sm:var(--r-s);line-height:1.7}
 .ts p{margin:0 0 1em}
 .ts section{padding:44px 0}
 .ts .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
@@ -200,8 +200,8 @@
 .ts .card.soft .icon,.ts .card.dawn .icon{background:#fff}
 
 /* 룰리즈 버튼과 맞추기 */
-.ts .btn{height:auto;background:linear-gradient(135deg,#7FA8F5,#4F7FE6);border:0;box-shadow:0 6px 16px rgba(79,127,230,.22);color:#fff;font-weight:750}
-.ts .btn:hover{background:linear-gradient(135deg,#7FA8F5,#4F7FE6);filter:brightness(1.05)}
+.ts .btn{height:auto;background:var(--btn);border:0;box-shadow:none;color:#fff;font-weight:700;border-radius:14px}
+.ts .btn:hover{background:var(--btn);filter:brightness(.94)}
 .ts .btn-ghost,.ts .btn-ghost:hover{background:#fff;color:var(--ink);border:1px solid var(--line-2);box-shadow:none;filter:none}
 .ts .tl-track{background:#EEF3FB}
 .ts .row{flex-wrap:nowrap;align-items:stretch}

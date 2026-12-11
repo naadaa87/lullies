@@ -73,26 +73,8 @@
   TM.DOW = DOW;
 
   /* 마스코트 룰리 (룰리즈 구름 캐릭터) */
-  var MONG = { lilac: ['#FFFFFF', '#C9DCFF'], sky: ['#FFFFFF', '#AFCBFF'], rose: ['#FFFBFD', '#FFC6DC'], mint: ['#FBFFFD', '#B5EAD3'], peach: ['#FFFCF8', '#FFCDB4'], sun: ['#FFFEF6', '#FFE19A'], sage: ['#FBFEF9', '#C8E6B8'], sand: ['#FFFDF9', '#EED9BB'], night: ['#EEF3FF', '#8FA9E8'] };
   var mongN = 0;
-  TM.mong = function (color, mood, cls) {
-    var c = MONG[color] || MONG.lilac, id = 'mg' + (++mongN), ink = '#24345A';
-    var eyes = mood === 'calm' || mood === 'sleep'
-      ? '<path d="M42 74q6 5 12 0M66 74q6 5 12 0" stroke="' + ink + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
-      : mood === 'wow'
-        ? '<ellipse cx="48" cy="72" rx="5.2" ry="6.4" fill="' + ink + '"/><ellipse cx="72" cy="72" rx="5.2" ry="6.4" fill="' + ink + '"/><circle cx="50" cy="69.6" r="1.8" fill="#fff"/><circle cx="74" cy="69.6" r="1.8" fill="#fff"/>'
-        : '<ellipse cx="48" cy="73" rx="4.2" ry="5" fill="' + ink + '"/><ellipse cx="72" cy="73" rx="4.2" ry="5" fill="' + ink + '"/><circle cx="49.6" cy="71.2" r="1.4" fill="#fff"/><circle cx="73.6" cy="71.2" r="1.4" fill="#fff"/>';
-    var mouth = mood === 'wow' ? '<ellipse cx="60" cy="86" rx="3.8" ry="4.4" fill="' + ink + '"/>' : mood === 'sleep' ? '<path d="M56 85q4 2 8 0" stroke="' + ink + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>' : '<path d="M54 83q6 6 12 0" stroke="' + ink + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-    var extra = mood === 'sleep'
-      ? '<text x="92" y="34" font-size="15" font-weight="800" fill="#8DB4F7" font-family="sans-serif">z</text><text x="102" y="22" font-size="11" font-weight="800" fill="#B3CCF8" font-family="sans-serif">z</text>'
-      : '<path d="M97 22l2.2 5.2 5.3 2.1-5.3 2.1L97 36.6l-2.2-5.2-5.3-2.1 5.3-2.1z" fill="#FFD36E"/><circle cx="22" cy="34" r="2.2" fill="#F5A3C4" opacity=".8"/>';
-    return '<svg class="mong ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="46" cy="40" r="86"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".55" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></radialGradient></defs>' +
-      '<ellipse cx="60" cy="111" rx="36" ry="5" fill="#24345A" opacity=".07"/>' +
-      '<g fill="url(#' + id + ')"><circle cx="35" cy="70" r="21"/><circle cx="58" cy="50" r="28"/><circle cx="85" cy="64" r="22"/><rect x="16" y="64" width="90" height="38" rx="19"/></g>' +
-      '<path d="M16 83c0-10 7-17 16-19M58 22c-12 0-22 8-26 18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>' +
-      '<ellipse cx="50" cy="38" rx="9" ry="5" fill="#fff" opacity=".75" transform="rotate(-24 50 38)"/>' + eyes +
-      '<ellipse cx="37" cy="84" rx="6.2" ry="3.6" fill="#F5A3C4" opacity=".5"/><ellipse cx="83" cy="84" rx="6.2" ry="3.6" fill="#F5A3C4" opacity=".5"/>' + mouth + extra + '</svg>';
-  };
+  TM.mong = function (color, mood, cls) { return window.LULLY ? LULLY.fromMong(color, mood, cls) : ''; };
   var dataCache = {};
   TM.data = function (name) {
     if (!dataCache[name]) dataCache[name] = fetch('/assets/data/' + name + '.json?v=' + (window.TM_VER || '1')).then(function (r) { return r.json(); });
@@ -297,7 +279,50 @@
     });
   };
 
+
+  /* 기본·야간 모드: 'day' | 'night' | 'auto'(밤 9시~아침 6시, 또는 기기가 어두운 모드일 때 야간) */
+  var THEME_ICON = {
+    day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',
+    night: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>',
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>'
+  };
+  TM.themePref = function () { try { return localStorage.getItem('lly_theme') || 'auto'; } catch (e) { return 'auto'; } };
+  TM.themeNow = function (pref) {
+    pref = pref || TM.themePref();
+    if (pref !== 'auto') return pref;
+    var h = new Date().getHours(), dark = false;
+    try { dark = matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+    return h >= 21 || h < 6 || dark ? 'night' : 'day';
+  };
+  TM.applyTheme = function (pref) {
+    var de = document.documentElement, t = TM.themeNow(pref);
+    de.setAttribute('data-theme', t); de.setAttribute('data-theme-pref', pref || TM.themePref());
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'night' ? '#0E131D' : '#FFFFFF');
+    var b = document.getElementById('theme-btn'); if (b) { b.innerHTML = THEME_ICON[t]; b.setAttribute('aria-label', '화면 모드: ' + ({ day: '기본', night: '야간' })[t] + ' (바꾸기)'); }
+    document.dispatchEvent(new CustomEvent('lly:theme', { detail: t }));
+  };
+  TM.setTheme = function (pref) { try { localStorage.setItem('lly_theme', pref); } catch (e) {} TM.applyTheme(pref); TM.track('theme', pref); };
+  function openTheme(host) {
+    closePops();
+    var cur = TM.themePref(), pop = document.createElement('div'); pop.className = 'menu-pop theme-pop';
+    pop.innerHTML = '<div class="mp-head">화면 모드</div>' + [['day', '기본 모드', '밝은 화면'], ['night', '야간 모드', '침실에서 눈부시지 않게'], ['auto', '자동', '밤 9시부터 아침 6시까지 야간']].map(function (o) {
+      return '<button data-t="' + o[0] + '" class="' + (cur === o[0] ? 'on' : '') + '"><span class="ti">' + THEME_ICON[o[0]] + '</span><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span>' + (cur === o[0] ? '<em>사용 중</em>' : '') + '</button>';
+    }).join('');
+    pop.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; e.stopPropagation(); TM.setTheme(b.dataset.t); closePops(); });
+    host.appendChild(pop);
+  }
+  function mountTheme() {
+    var right = $('.hd-right'); if (!right || $('#theme-btn')) return;
+    var w = document.createElement('div'); w.style.position = 'relative';
+    w.innerHTML = '<button class="icon-btn" id="theme-btn" type="button"></button>';
+    right.insertBefore(w, right.firstChild);
+    $('#theme-btn').onclick = function (e) { e.stopPropagation(); openTheme(w); };
+    TM.applyTheme();
+    setInterval(function () { if (TM.themePref() === 'auto') TM.applyTheme('auto'); }, 300000);
+    try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (TM.themePref() === 'auto') TM.applyTheme('auto'); }); } catch (e) {}
+  }
   document.addEventListener('DOMContentLoaded', function () {
+    mountTheme();
     var bg = $('#burger'); if (bg) bg.onclick = function () { $('.nav').classList.toggle('open'); };
     var path = location.pathname;
     TM.$$('.nav a, .tabbar a').forEach(function (a) { var h = a.getAttribute('href'); if (h !== '/' ? path.indexOf(h) === 0 : path === '/') a.classList.add('on'); });
@@ -313,6 +338,11 @@
       }
     }
     TM.$$('[data-mong]').forEach(function (el) { el.innerHTML = TM.mong(el.getAttribute('data-mong'), el.getAttribute('data-mood') || 'smile', el.getAttribute('data-anim') || 'bob'); });
+    if (window.LULLY) {
+      TM.$$('[data-lully]').forEach(function (el) { el.innerHTML = LULLY.lully({ mood: el.getAttribute('data-lully') || 'sleep', prop: el.getAttribute('data-prop'), cap: el.getAttribute('data-cap') || 'blue', cls: el.getAttribute('data-anim') || '' }); });
+      TM.$$('[data-olly]').forEach(function (el) { el.innerHTML = LULLY.olly({ mood: el.getAttribute('data-olly') || 'awake', cls: el.getAttribute('data-anim') || '' }); });
+      TM.$$('[data-banjjak]').forEach(function (el) { el.innerHTML = LULLY.banjjak({ cls: el.getAttribute('data-anim') || '' }); });
+    }
     TM.$$('[data-share]').forEach(function (b) { b.addEventListener('click', function () { TM.share(b.getAttribute('data-share-title'), b.getAttribute('data-share-text'), b.getAttribute('data-share')); }); });
   });
 

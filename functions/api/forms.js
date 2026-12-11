@@ -1,4 +1,4 @@
-// 문의·신청 접수: 기업·단체, 진행자·공간, 프로그램 대기, 일반 문의
+// 문의·신청 접수: 기업·단체, 진행자·공간, 프로그램 대기, 일반 문의, 굿즈 출시 알림
 import { json, fail, readJson, clip, sameOrigin, HttpError } from '../../server/util.js';
 import { ready } from '../../server/schema.js';
 import { currentUser } from '../../server/auth.js';
@@ -7,6 +7,7 @@ const KINDS = {
   business: { label: '기업·단체 문의', fields: ['size', 'type', 'when', 'budget', 'message'] },
   host: { label: '진행자·공간 지원', fields: ['role', 'field', 'career', 'area', 'link', 'message'] },
   contact: { label: '일반 문의', fields: ['topic', 'message'] },
+  goods: { label: '룰리 굿즈 출시 알림', fields: ['items', 'message'] },
 };
 
 export async function onRequestPost(ctx) {

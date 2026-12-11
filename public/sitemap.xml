@@ -34,4 +34,5 @@
   <url><loc>https://lullies.pages.dev/test/r/feather/</loc></url>
   <url><loc>https://lullies.pages.dev/test/r/fog/</loc></url>
   <url><loc>https://lullies.pages.dev/test/r/cotton/</loc></url>
+  <url><loc>https://lullies.pages.dev/lully/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
