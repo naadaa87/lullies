@@ -1,5 +1,5 @@
 // 도메인 정리(www·pages.dev → lullies.kr), 검색엔진 소유 확인 태그, 동적 페이지 제목·설명·구조화 데이터
-import { SITE, APEX } from '../server/seo.js';
+import { SITE, APEX, NAVER_VERIFY, NAVER_FILE } from '../server/seo.js';
 
 let apex = { ok: false, at: 0 };
 let seoCache = { v: null, at: 0 };
@@ -70,7 +70,8 @@ async function dynamicMeta(env, url) {
 function verifyTags(s) {
   const t = [];
   if (s.google) t.push('<meta name="google-site-verification" content="' + esc(s.google) + '">');
-  if (s.naver) t.push('<meta name="naver-site-verification" content="' + esc(s.naver) + '">');
+  t.push('<meta name="naver-site-verification" content="' + NAVER_VERIFY + '">');
+  if (s.naver && s.naver !== NAVER_VERIFY) t.push('<meta name="naver-site-verification" content="' + esc(s.naver) + '">');
   if (s.bing) t.push('<meta name="msvalidate.01" content="' + esc(s.bing) + '">');
   if (s.yandex) t.push('<meta name="yandex-verification" content="' + esc(s.yandex) + '">');
   return t.join('');
@@ -82,6 +83,10 @@ export async function onRequest(ctx) {
   const host = url.hostname;
   const path = url.pathname;
   const isPage = request.method === 'GET' && !path.startsWith('/api/') && !path.startsWith('/admin');
+
+  if (path === '/' + NAVER_FILE) {
+    return new Response('naver-site-verification: ' + NAVER_FILE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  }
 
   if (host === 'www.' + APEX) return Response.redirect(SITE + path + url.search, 301);
   if (host === 'lullies.pages.dev' && isPage && (await apexLive())) return Response.redirect(SITE + path + url.search, 301);
