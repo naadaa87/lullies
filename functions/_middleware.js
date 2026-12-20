@@ -93,7 +93,10 @@ export async function onRequest(ctx) {
     const s = await seoSettings(env);
     if (!s.daum) return res;
     const line = /^#DaumWebMasterTool/i.test(s.daum) ? s.daum : '#DaumWebMasterTool:' + s.daum;
-    const body = (await res.text()) + '\n' + line.replace(/[\r\n]/g, '') + '\n';
+    const text = await res.text();
+    const clean = line.replace(/[\r\n]/g, '');
+    if (text.includes(clean)) return new Response(text, { status: res.status, headers: res.headers });
+    const body = text + '\n' + clean + '\n';
     return new Response(body, { status: res.status, headers: res.headers });
   }
 

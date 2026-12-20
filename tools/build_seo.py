@@ -378,13 +378,17 @@ def llms(stories):
     (PUB / 'llms-full.txt').write_text('\n'.join(full) + '\n')
 
 
+# 다음 웹마스터도구 소유 확인 (2026-12-21 발급)
+DAUM_LINE = '#DaumWebMasterTool:7bf7423e1f18fdcb60876c0ee3bbd4219f83041189bc83a0a1ad77002f7bea5e:52/+Ob5WPIdvMu1wVX31Ew=='
+
+
 def robots():
     bots = ['Googlebot', 'Bingbot', 'Yeti', 'Daum', 'DaumApps', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot', 'Applebot-Extended']
     dis = ['/admin/', '/api/', '/my/', '/login/', '/signup/', '/community/write/']
     s = ['# 룰리즈 robots.txt — 검색엔진과 AI 검색 모두 환영해요', 'User-agent: *', 'Allow: /'] + ['Disallow: ' + d for d in dis] + ['']
     for b in bots:
         s += ['User-agent: ' + b, 'Allow: /'] + ['Disallow: ' + d for d in dis] + ['']
-    s += ['Sitemap: ' + SITE + '/sitemap.xml', '']
+    s += ['Sitemap: ' + SITE + '/sitemap.xml', '', DAUM_LINE, '']
     (PUB / 'robots.txt').write_text('\n'.join(s))
 
 
