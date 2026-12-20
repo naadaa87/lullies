@@ -99,7 +99,7 @@
     x.fillStyle = '#4A5670'; x.font = '600 38px ' + font;
     var y = wrap(x, opt.sub || '', W / 2, 640, W - 260, 56);
     (opt.lines || []).forEach(function (l, i) { x.fillStyle = i % 2 ? '#4A5670' : '#1F2A44'; x.font = (i % 2 ? '600 ' : '800 ') + '40px ' + font; x.fillText(l, W / 2, y + 90 + i * 62); });
-    x.fillStyle = '#8592A8'; x.font = '700 32px ' + font; x.fillText('lullies.pages.dev', W / 2, H - 130);
+    x.fillStyle = '#8592A8'; x.font = '700 32px ' + font; x.fillText('lullies.kr', W / 2, H - 130);
     c.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = opt.file || 'lullies-card.png'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); });
     function roundRect(ctx, a, b, w, h, r) { ctx.beginPath(); ctx.moveTo(a + r, b); ctx.arcTo(a + w, b, a + w, b + h, r); ctx.arcTo(a + w, b + h, a, b + h, r); ctx.arcTo(a, b + h, a, b, r); ctx.arcTo(a, b, a + w, b, r); ctx.closePath(); }
     function wrap(ctx, text, cx, cy, maxW, lh) {

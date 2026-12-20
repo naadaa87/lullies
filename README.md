@@ -55,3 +55,13 @@ tools/og.py        공유 미리보기 이미지와 아이콘 생성
 - 수면제·멜라토닌·보충제를 권하거나 팔지 않습니다.
 - 수면 기록은 본인만 볼 수 있고, 14일 수면일지는 브라우저에만 저장됩니다.
 - 위기 연락처: 자살예방상담 109, 정신건강위기상담 1577-0199, 응급 119
+
+## 검색 노출(SEO·GEO·AEO) 관리
+
+- 대표 주소는 https://lullies.kr 입니다. `functions/_middleware.js`가 www.lullies.kr과 lullies.pages.dev 방문을 lullies.kr로 301 이동시킵니다(lullies.kr이 응답할 때만).
+- 글 추가·수정: `tools/articles.py`(꿀잠 가이드 원고)를 고친 뒤 아래 순서로 실행합니다.
+  1. `python3 tools/build_seo.py` — /sleep/ 글, /stories/<id>/ 원고 페이지, 제목·설명·canonical·구조화 데이터, sitemap·rss·llms.txt·robots.txt 생성
+  2. `python3 tools/update_pages.py` — 메뉴·로고·하단 탭·버전 문자열
+  3. `python3 tools/build_night.py` — 야간 모드 색
+- 검색엔진 소유 확인 코드(네이버·구글·빙·다음)와 IndexNow 전송은 관리자 > 설정 > 검색 등록·SEO 에서 합니다.
+- 커뮤니티 글과 체험 프로그램은 `/sitemap-community.xml`이 DB에서 바로 만듭니다.

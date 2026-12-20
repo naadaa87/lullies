@@ -1,6 +1,7 @@
 // 관리자 API: 로그인, KPI, 예약·프로그램·회원·게시판·문의·설정 관리
 import { route, json, fail, readJson, clip, int, kst, addDays, validDay, daysBetween, dayStartTs, SQL_DAY, setCookie, hashPassword, randomCode, randomToken, sha256, getCookie } from '../../../server/util.js';
 import { ready, getSetting, setSetting, fillRecurring } from '../../../server/schema.js';
+import { SITE, APEX, INDEXNOW_KEY } from '../../../server/seo.js';
 import { requireAdmin, adminOf, checkAdminPassword, ADMIN_COOKIE, publicUser, oauthConfig } from '../../../server/auth.js';
 import { award, notify, checkBadges, LEVELS, BADGES, RULES, levelOf } from '../../../server/game.js';
 
@@ -689,6 +690,7 @@ async function settingsGet(ctx) {
     retention: (await getSetting(db, 'retention_days', 400)) || 400,
     data: { events: counts[0].results[0].n, firstDay: counts[0].results[0].first, users: counts[1].results[0].n },
     passwordSet: !!ctx.env.ADMIN_PASSWORD,
+    seo: (await getSetting(db, 'seo', {})) || {},
   });
 }
 async function settingsOauth(ctx) {
@@ -720,6 +722,41 @@ async function settingsRetention(ctx) {
   const r = await DB(ctx).prepare('DELETE FROM events WHERE day < ?').bind(cut).run();
   await DB(ctx).prepare('DELETE FROM pairs WHERE created_at < ?').bind(Date.now() - 365 * 864e5).run();
   return json({ ok: true, deleted: r.meta.changes || 0 });
+}
+
+
+// ───────── 검색 등록·SEO ─────────
+function pickCode(v, name) {
+  v = String(v || '').trim();
+  if (!v) return '';
+  const m = v.match(/content=["']([^"']+)["']/i);
+  if (m) return m[1].trim().slice(0, 200);
+  if (name === 'daum') return v.replace(/[\r\n]/g, '').slice(0, 300);
+  return v.replace(/[^A-Za-z0-9_\-:.=+\/]/g, '').slice(0, 200);
+}
+async function settingsSeo(ctx) {
+  await requireAdmin(ctx, ['admin']);
+  const b = await readJson(ctx.request);
+  const cur = (await getSetting(DB(ctx), 'seo', {})) || {};
+  for (const k of ['google', 'naver', 'bing', 'daum', 'yandex']) if (b[k] != null) cur[k] = pickCode(b[k], k);
+  await setSetting(DB(ctx), 'seo', cur);
+  return json({ ok: true, seo: cur });
+}
+async function seoIndexNow(ctx) {
+  await requireAdmin(ctx, ['admin']);
+  const sm = await ctx.env.ASSETS.fetch(new URL('/sitemap-pages.xml', ctx.request.url));
+  const xml = await sm.text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  try {
+    const extra = await (await fetch(new URL('/sitemap-community.xml', ctx.request.url))).text();
+    for (const m of extra.matchAll(/<loc>([^<]+)<\/loc>/g)) urls.push(m[1].replace(/&amp;/g, '&'));
+  } catch (e) {}
+  const body = { host: APEX, key: INDEXNOW_KEY, keyLocation: SITE + '/' + INDEXNOW_KEY + '.txt', urlList: urls.slice(0, 9000) };
+  const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify(body) });
+  const cur = (await getSetting(DB(ctx), 'seo', {})) || {};
+  cur.indexnowAt = Date.now(); cur.indexnowStatus = r.status; cur.indexnowCount = body.urlList.length;
+  await setSetting(DB(ctx), 'seo', cur);
+  return json({ ok: r.status === 200 || r.status === 202, status: r.status, count: body.urlList.length });
 }
 
 // ───────── 잠 이야기·전시관 ─────────
@@ -840,4 +877,6 @@ export const onRequest = (ctx) => route(ctx, [
   ['GET', 'settings', guard(settingsGet)],
   ['POST', 'settings/oauth', guard(settingsOauth, ['admin'])],
   ['POST', 'settings/retention', guard(settingsRetention, ['admin'])],
+  ['POST', 'settings/seo', guard(settingsSeo, ['admin'])],
+  ['POST', 'seo/indexnow', guard(seoIndexNow, ['admin'])],
 ]);

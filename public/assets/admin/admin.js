@@ -441,6 +441,36 @@
         panel('이메일 가입', '<p style="color:var(--ink2);font-size:14px">이메일 가입은 따로 설정하지 않아도 바로 쓸 수 있어요. 비밀번호는 PBKDF2로 암호화해 저장하고, 5번 틀리면 10분 동안 잠겨요.</p>');
     });
   };
+
+  V.seo = function () {
+    return api('settings').then(function (s) {
+      var o = s.seo || {}, admin = state.role === 'admin', site = 'https://lullies.kr';
+      setTimeout(function () {
+        $$('[data-copy]').forEach(function (b) { b.onclick = function () { TM.copy(b.dataset.copy, '복사했어요'); }; });
+        if (!admin) return;
+        $('#seo-save').onclick = function () {
+          var b = {}; ['google', 'naver', 'bing', 'daum'].forEach(function (k) { b[k] = $('#seo-' + k).value; });
+          api('settings/seo', { body: b }).then(function () { TM.toast('저장했어요. 5분 안에 사이트에 반영돼요'); render(); }).catch(TM.fail);
+        };
+        $('#seo-ping').onclick = function () {
+          this.disabled = true; this.textContent = '보내는 중…';
+          api('seo/indexnow', { body: {} }).then(function (r) { TM.toast(r.ok ? '주소 ' + num(r.count) + '개를 빙·네이버에 알렸어요' : '응답 코드 ' + r.status + ' · 도메인 연결 후 다시 눌러 주세요'); render(); }).catch(TM.fail);
+        };
+      });
+      var row = function (url) { return '<code class="k">' + esc(url) + '</code> <button class="btn xs ghost" data-copy="' + esc(url) + '">복사</button>'; };
+      var inp = function (k, label, ph, help) { return '<div class="field"><label for="seo-' + k + '">' + label + ' ' + (o[k] ? '<span class="st-pill st-active">입력됨</span>' : '<span class="st-pill st-closed">비어 있음</span>') + '</label><input class="inp" id="seo-' + k + '" value="' + esc(o[k] || '') + '" placeholder="' + esc(ph) + '"' + (admin ? '' : ' disabled') + '><span class="hint">' + help + '</span></div>'; };
+      var last = o.indexnowAt ? new Date(o.indexnowAt).toLocaleString('ko-KR') + ' · 주소 ' + num(o.indexnowCount || 0) + '개 · 응답 ' + o.indexnowStatus : '아직 보낸 적 없음';
+      return panel('검색엔진 소유 확인 코드',
+        '<p class="sub">각 서비스에서 받은 확인 태그를 통째로 붙여 넣어도 돼요. 코드만 골라서 저장하고, 모든 페이지 &lt;head&gt;에 자동으로 넣어요.</p>' +
+        inp('naver', '네이버 서치어드바이저', '<meta name="naver-site-verification" content="..."> 또는 코드', '사이트 등록 → 소유확인 → <b>HTML 태그</b>를 고르고 태그를 복사해 오세요.') +
+        inp('google', '구글 서치 콘솔', '<meta name="google-site-verification" content="..."> 또는 코드', '속성 추가 → <b>URL 접두어</b>에 https://lullies.kr/ → 다른 확인 방법 → <b>HTML 태그</b>. (도메인 속성은 Cloudflare DNS로 확인해요)') +
+        inp('bing', '빙 웹마스터 도구', '<meta name="msvalidate.01" content="..."> 또는 코드', '구글 서치 콘솔에서 가져오기를 쓰면 이 칸은 비워 둬도 돼요.') +
+        inp('daum', '다음 웹마스터도구', '#DaumWebMasterTool:...', '다음 웹마스터도구에서 받은 PIN 코드 줄을 그대로 붙여 넣으면 robots.txt 맨 아래에 붙여요.') +
+        (admin ? '<button class="btn sm" id="seo-save">저장하기</button>' : '')) +
+        panel('사이트맵·피드 주소', '<p class="sub">검색엔진에 제출할 주소예요.</p><div style="display:grid;gap:8px;margin-top:8px">' + row(site + '/sitemap.xml') + row(site + '/rss.xml') + row(site + '/robots.txt') + row(site + '/llms.txt') + '</div>') +
+        panel('새 글 빠르게 알리기 (IndexNow)', '<p class="sub">빙, 네이버 등 IndexNow를 지원하는 검색엔진에 사이트 주소 전체를 한 번에 알려요. 글을 새로 올리거나 크게 고친 날 한 번 눌러 주세요.</p><p class="sub" style="margin-top:6px">마지막 전송: ' + esc(last) + '</p>' + (admin ? '<button class="btn sm ghost" id="seo-ping" style="margin-top:10px">지금 알리기</button>' : ''));
+    });
+  };
   V.data = function () {
     return api('settings').then(function (s) {
       var off = false; try { off = localStorage.getItem('tm_notrack') === '1'; } catch (e) {}
@@ -499,10 +529,10 @@
     ['', [['dashboard', '📊', '대시보드']]],
     ['KPI', [['goals', '🎯', '목표 달성'], ['traffic', '👥', '방문 분석'], ['pages', '📄', '페이지 조회'], ['sources', '🧭', '유입 경로'], ['members-kpi', '☁️', '회원 지표'], ['bookings-kpi', '🎟️', '예약 지표'], ['sleep-kpi', '🛌', '수면 지표'], ['engagement', '🌤️', '참여·잠 준비 도구'], ['lounge-kpi', '🌙', '잠 이야기·구름 마을 지표'], ['community-kpi', '💬', '커뮤니티 지표'], ['glossary', '📘', 'KPI 사전']]],
     ['운영', [['bookings', '🗓️', '예약 관리'], ['classes', '🎐', '프로그램 관리'], ['members', '🧑‍🤝‍🧑', '회원 관리'], ['posts', '📝', '게시판 관리'], ['lounge', '☁️', '구름 마을 관리'], ['reports', '🚩', '신고·확인 필요'], ['forms', '📮', '문의·신청'], ['challenges', '🏁', '챌린지']]],
-    ['설정', [['oauth', '🔑', '로그인 연동'], ['data', '⚙️', '데이터·내 방문 제외']]],
+    ['설정', [['oauth', '🔑', '로그인 연동'], ['seo', '🔎', '검색 등록·SEO'], ['data', '⚙️', '데이터·내 방문 제외']]],
   ];
   var TITLES = {}; MENU.forEach(function (g) { g[1].forEach(function (m) { TITLES[m[0]] = m[2]; }); });
-  var NO_RANGE = { goals: 1, glossary: 1, bookings: 1, classes: 1, members: 1, posts: 1, lounge: 1, reports: 1, forms: 1, challenges: 1, oauth: 1, data: 1 };
+  var NO_RANGE = { goals: 1, glossary: 1, bookings: 1, classes: 1, members: 1, posts: 1, lounge: 1, reports: 1, forms: 1, challenges: 1, oauth: 1, seo: 1, data: 1 };
   function current() { var h = (location.hash || '#dashboard').slice(1); return V[h] ? h : 'dashboard'; }
   function render() {
     var v = current();
